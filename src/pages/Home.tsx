@@ -305,7 +305,6 @@ function Features() {
             <TabsTrigger value="features">{t("记账功能", "Everyday tracking")}</TabsTrigger>
             <TabsTrigger value="difference">{t("Coast 有何不同", "What makes Coast different")}</TabsTrigger>
           </TabsList>
-          <p className="version-status text-center">{t("v1.1.1 · 未更新 · 测试中", "v1.1.1 · Not released · In testing")}</p>
           <TabsContent value="features"><CoastBooklet topic="features" onNextBook={() => openBook("difference")} /></TabsContent>
           <TabsContent value="difference"><CoastBooklet topic="difference" onNextBook={() => openBook("features")} /></TabsContent>
         </Tabs>
@@ -375,7 +374,7 @@ function Privacy() {
       <div className="mx-auto w-full max-w-[1200px]">
         <Tag>{t("数据", "Your data")}</Tag>
         <H2>{t("账本在你的设备和私人 iCloud 中。", "Your ledger stays on device and in private iCloud.")}</H2>
-        <Lead>{t("账单不发送给开发者。开启 iCloud 可同步账本；汇率、主动查询的行情和图标，以及购买验证与匿名购买统计会联网。", "Entries are not sent to the developer. Enable iCloud to sync your ledger. Rates, requested price and icon lookups, purchase validation and anonymous purchase statistics use the network.")}</Lead>
+        <Lead>{t("账单不发送给开发者。开启 iCloud 可同步账本；汇率、投资行情（只发代码）、图标搜索，以及购买验证与匿名购买统计会联网。", "Entries are not sent to the developer. Enable iCloud to sync your ledger. Exchange rates, investment prices (symbols only), icon search, purchase validation and anonymous purchase statistics use the network.")}</Lead>
         <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
           {PRIV.map((m) => {
             const [title, body] = lang === "zh" ? m.zh : m.en

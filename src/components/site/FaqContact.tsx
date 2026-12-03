@@ -9,10 +9,10 @@ import { MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, useLang } from "@/lib/i18n"
 /* ---------- FAQ ---------- */
 const FAQ: [string, string, string, string][] = [
   [
-    "v1.1.1 测试中，有哪些调整？",
-    "v1.1.1 尚未更新，正在测试。测试版新增记账周期、月 / 季 / 年预算、到期计划确认、账单图文笔记，并改进快捷入口、日历、金额草稿、历史备注和大账本加载。默认每月 1 日免费，自定义起始日属于 Pro；总预算免费，分类预算和配速推演属于 Pro。具体步骤见使用手册的 v1.1.1 功能与用法。",
-    "What is being tested in v1.1.1?",
-    "v1.1.1 is not released and is in testing. The test version includes accounting cycles, monthly / quarterly / yearly budgets, due-plan confirmation and bill notes with text and photos, plus improved quick actions, calendar, amount drafts, previous notes and large-ledger loading. Day 1 is free; a custom start requires Pro. Total budgets are free; category budgets and pace projections require Pro. See v1.1.1 features and usage in the manual."
+    "最近几版更新了什么？",
+    "1.1.3 主打投资持仓：一个投资账户放多只股票或基金，逐笔记买卖、分红、送转，有代码的每天自动查一次现价，还能和券商对账（Pro）；本月储蓄率在工资到账前改为预估。1.1.2 给 FIRE 页加了互动介绍，截图记账和入账确认更快。1.1.1 带来记账周期、月 / 季 / 年预算、到期计划确认和账单图文笔记。逐条说明见更新日志。",
+    "What changed in recent versions?",
+    "1.1.3 adds investment holdings: several stocks or funds per account, trade-by-trade buys, sells, dividends and share changes, a daily price refresh for holdings with a symbol, and reconciliation with your broker (Pro). This month's savings rate is estimated until payday. 1.1.2 adds an interactive FIRE introduction and faster screenshot capture and entry confirmation. 1.1.1 brought accounting cycles, monthly / quarterly / yearly budgets, due-plan confirmation and bill notes. See the changelog for details."
   ],
   [
     "免费版能用多久？哪些要 Pro？",
@@ -34,9 +34,9 @@ const FAQ: [string, string, string, string][] = [
   ],
   [
     "账户分组、信用卡功能和投资持仓怎么收费？",
-    "账户的 FI 分组 / 我的分组、账单 / 概览 / 备注、每月进出、余额走势、校准，以及信用卡额度、账单日、还款日都免费。投资账户按份额 × 单价记录、按代码查价、投入本金与收益分析需要 Pro。查到的价格需主动更新；不表示已连接券商或自动同步所有持仓。",
+    "账户的 FI 分组 / 我的分组、账单 / 概览 / 备注、每月进出、余额走势、校准，以及信用卡额度、账单日、还款日都免费。投资持仓（逐笔记买卖、按代码查价、本金与收益、和券商对账）需要 Pro。有代码的持仓每天第一次打开 App 时自动查一次现价，可在「更新价格」页关掉；Coast 不连接券商账户，持仓要自己记。",
     "Are account groups, credit-card tools and holdings free?",
-    "Account FI / custom groups, Entries / Overview / Notes, monthly flows, balance history, reconciliation, and credit limits / statement / due dates are free. Recording investment units × price, symbol-based price lookup, and contributions / return analysis require Pro. Prices are refreshed on request; this does not connect a brokerage account or automatically sync its holdings."
+    "Account FI / custom groups, Entries / Overview / Notes, monthly flows, balance history, reconciliation, and credit limits / statement / due dates are free. Holdings (trade-by-trade records, symbol price lookup, contributions and returns, broker reconciliation) require Pro. Holdings with a symbol get a fresh price once a day when you first open the app; you can turn this off on the Update Price page. Coast does not connect to brokerage accounts, so you record holdings yourself."
   ],
   [
     "自定义分类会改变 FIRE 的算法吗？",
@@ -64,9 +64,9 @@ const FAQ: [string, string, string, string][] = [
   ],
   [
     "我的数据存在哪里？需要联网吗？",
-    "账本保存在设备和你选择开启的 iCloud 私有数据库里，开发者不接收你的账单。公开汇率、主动查询投资价格、搜索账户 App 图标和购买验证等功能会联网；购买服务涉及匿名购买信息，详情见隐私政策。截图和通知的识别内容不上传。",
+    "账本保存在设备和你选择开启的 iCloud 私有数据库里，开发者不接收你的账单。公开汇率、投资行情（每天自动一次，只发代码）、搜索账户 App 图标和购买验证等功能会联网；购买服务涉及匿名购买信息，详情见隐私政策。截图和通知的识别内容不上传。",
     "Where is my data stored, and does Coast use the network?",
-    "Your ledger is stored on your device and, when enabled, in your private iCloud database; the developer does not receive your entries. Public rates, requested investment-price lookups, account app-icon searches and purchase validation use the network. Purchase services involve anonymous purchase information, described in the Privacy Policy. Screenshot and notification recognition content is not uploaded."
+    "Your ledger is stored on your device and, when enabled, in your private iCloud database; the developer does not receive your entries. Public rates, investment prices (once a day automatically, symbols only), account app-icon searches and purchase validation use the network. Purchase services involve anonymous purchase information, described in the Privacy Policy. Screenshot and notification recognition content is not uploaded."
   ],
   [
     "如何在多台设备间同步？",

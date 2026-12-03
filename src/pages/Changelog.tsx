@@ -13,6 +13,56 @@ type Version = { screen?: string; v: string; date: [string, string]; intro: [str
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.3", screen: "invest",
+    date: ["2026 年 12 月", "December 2026"],
+    intro: ["投资账户能记持仓了：一个账户放多只股票或基金，买卖、分红、送转逐笔记下，持仓、成本和收益都从交易记录推算；有代码的每天自动查一次现价。储蓄率、预算和月度回顾也不再拿没过完的本月下结论。投资持仓与收益属于 Pro。", "Investment accounts now track holdings: keep several stocks or funds in one account, record buys, sells, dividends and share changes one by one, and let positions, cost and returns be calculated from those records. Holdings with a symbol get a fresh price once a day. Savings rate, budgets and the monthly review no longer judge a month that is not over yet. Holdings and returns require Pro."],
+    sections: [
+      { title: ["投资持仓（Pro）", "Holdings (Pro)"], items: [
+        ["逐笔记持仓", "买入、卖出、现金分红、分红再投资、送转拆股和已有持仓都能记；一个投资账户可以放多只，持仓、成本和收益由交易记录重放推算，录错一笔也能找回是哪一笔。", "Holdings, one trade at a time", "Record buys, sells, cash dividends, reinvested dividends, splits / bonus shares and existing positions. One account can hold several securities; positions, cost and returns are replayed from the trade records, so a wrong entry can be traced."],
+        ["先定「投什么」", "每个投资账户选一类：A 股、港股、美股、场外基金、期权或其他。港股通这类跨币种的按实际扣款记；期权等没有代码的可以选计价币种、手填价格。", "Choose what the account holds", "Each investment account holds one kind: China A-shares, Hong Kong, US, mutual funds, options or other. Cross-currency trades are recorded at the amount actually charged; options and other holdings without a symbol can set their own currency and use manual prices."],
+        ["每天自动查现价", "有代码的 A 股、港股、美股和基金，每天第一次打开 App 时自动查一次现价，过去月份的总资产按那个月最后一次查到的价定格；可在「更新价格」页关掉。一次更新全部持仓时，差 30% 以上的会再确认。", "Daily price refresh", "A-shares, Hong Kong and US stocks and funds with a symbol are priced once a day when you first open the app; past months keep the last price seen that month. Turn it off on the Update Price page. When updating all holdings, a change of more than 30% asks for confirmation."],
+        ["收益走势", "投资账户的余额走势换成总值和本金两条线，看得出有多少是赚的；概览按券商 App 的叫法写：总资产 = 持仓市值 + 可用资金。", "Returns chart", "An investment account's balance chart now shows total value and contributions as two lines. The overview uses brokerage terms: total assets = market value + available cash."],
+        ["和券商对账", "对不上时提示「账实不符」，差额可以拆成几笔真实账单；对账校正在交易记录里看得见，不静默覆盖。", "Reconcile with your broker", "Mismatches are flagged, and the difference can be split into real entries. Reconciliation corrections stay visible in the trade history instead of silently overwriting it."],
+        ["买卖顺手转账", "买入时可以顺手从银行卡把钱转进来，卖出时可以顺手转回别的账户；基金待确认份额一次确认完，定投到期一键记成待确认。", "Transfers alongside trades", "Move cash in from a bank card when buying, or out to another account when selling. Confirm pending fund units in one go and record a due investment plan as pending with one tap."],
+        ["股息算被动收入", "股票涨跌不算收入；现金分红单独进 FIRE 的被动收入。数据页新增投资卡，几个投资账户的占比一眼看清。", "Dividends count as passive income", "Price gains are not income; cash dividends feed FIRE passive income separately. A new Investments card on the Data tab shows how your investment accounts compare."],
+      ] },
+      { title: ["预算、储蓄率与回顾", "Budgets, savings rate and reviews"], items: [
+        ["本月储蓄率预估", "工资还没到时，按规律收入预估本月储蓄率，用虚线标出；双月收入、发薪日提前也按实际节奏算。", "Estimated savings rate this month", "Before payday, this month's savings rate is estimated from regular income and drawn as a dashed line. Bimonthly income and early paydays follow their real rhythm."],
+        ["月中不再下结论", "月度回顾、消费模拟器和每月时薪不再拿没过完的本月写「入不敷出」。", "No verdicts mid-month", "The monthly review, spending simulator and monthly hourly rate no longer call an unfinished month a shortfall."],
+        ["预算不再误报", "月初一笔大额、提前记的账单不再触发「会超」；日均可花常显，并提前扣掉计划支出。", "Fewer false budget warnings", "A large early purchase or a pre-dated entry no longer triggers an overspend warning. Daily allowance is always shown and already accounts for planned spending."],
+      ] },
+      { title: ["转账、退款与多币种", "Transfers, refunds and currencies"], items: [
+        ["手续费单独记", "转账手续费记成一笔独立支出，算进月支出、预算和 FIRE；转出账户写实际扣款（本金 + 手续费）。", "Transfer fees on their own", "A transfer fee becomes its own expense, counted in monthly spending, budgets and FIRE. The source account shows the amount actually deducted, including the fee."],
+        ["退款选币种", "退款、报销退回别的币种账户时不用自己换算；双币卡上的外币账单退款只填外币，本币按记账汇率自动折。", "Refunds in any currency", "Refunds and reimbursements into an account in another currency are converted for you. For a dual-currency card, enter the foreign amount and the local amount follows the entry's rate."],
+        ["外币折算", "外币金额下方显示主货币折算；主货币设成美元后，新账户、新记一笔不再默认人民币。", "Converted amounts", "Foreign amounts show the main-currency value below. With USD as the main currency, new accounts and entries no longer default to CNY."],
+      ] },
+      { title: ["日常体验", "Everyday improvements"], items: [
+        ["记账面板与日期", "金额卡附属控件更轻、统一一种样式；日期弹层写清选中哪天几点，一键今天 / 昨天 / 前天。", "Entry panel and dates", "Lighter, consistent controls around the amount; the date sheet shows the chosen day and time with Today / Yesterday / Two days ago shortcuts."],
+        ["天气背景与小组件", "资产晴雨表的天气背景白天换成柔和天蓝；深色小组件和系统小组件一样黑，浅色底改纯白。", "Weather background and widgets", "The asset-weather background uses a softer daytime blue. Dark widgets match system widgets, and light widgets use pure white."],
+        ["地区与输入", "按地区显示逗号或句点小数点，粘贴带千分位的金额不再读错。", "Region-aware input", "Decimal separators follow your region, and pasted amounts with thousands separators are read correctly."],
+      ] },
+    ],
+  },
+  {
+    v: "1.1.2", screen: "fire",
+    date: ["2026 年 11 月", "November 2026"],
+    intro: ["看懂 FIRE，记账更省心：FIRE 页有了互动介绍，五个指标的图解重新整理；截图记账认得更准，入账确认更快。", "Understand FIRE and log with less effort: an interactive introduction on the FIRE tab, clearer explanations for all five metrics, more accurate screenshot capture and faster entry confirmation."],
+    sections: [
+      { title: ["FIRE", "FIRE"], items: [
+        ["FIRE 是什么", "FIRE 页新增互动介绍：拖动滑块，从钱生钱一步步算到自由日；讲清五种 FIRE，以及按 FIRE 的思路怎么分类、分账户。", "What is FIRE", "A new interactive introduction on the FIRE tab walks from compounding to your freedom date with sliders, explains the five FIRE paths, and shows how to set up categories and accounts for FIRE."],
+        ["指标图解", "每个指标先给结论，再看图和分步算式；计算依据按目标、现状与推算假设分组。", "Metric explanations", "Each metric starts with the conclusion, then a diagram and step-by-step calculation. The basis is grouped into goal, current state and assumptions."],
+      ] },
+      { title: ["记账", "Logging"], items: [
+        ["截图记账", "长截图、字多的订单页也能认出金额；金额拿不准时，在确认页直接点选候选。识别在手机本地完成。", "Screenshot capture", "Long screenshots and busy order pages are recognised. When the amount is uncertain, pick a candidate on the confirmation page. Recognition stays on your device."],
+        ["入账确认", "一行一个动作，点一下就能改；快捷指令已经填好的金额、账户和分类不再重复确认。", "Entry confirmation", "One action per row, tap to change. Amounts, accounts and categories already supplied by Shortcuts are not asked again."],
+      ] },
+      { title: ["日常体验", "Everyday improvements"], items: [
+        ["小组件", "数据口径与 App 保持一致；长按小组件即可选择显示内容。", "Widgets", "Widgets use the same numbers as the app. Long-press a widget to choose what it shows."],
+        ["界面细节", "删除、移除等操作统一图标与颜色；说明文字精简到必要的操作提示。", "Interface details", "Delete and remove actions share one icon and color, and explanatory text is trimmed to what you need."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.1", screen: "ledger",
     date: ["2026 年 11 月 · 更新汇总", "November 2026 · Update overview"],
     intro: ["从记一笔到对账，把每天会遇到的小事做得更顺手。记账周期可按自己的节奏设置，预算支持月、季、年；到期计划能在首页确认，账单笔记、账户操作和大账本加载也一起改进。", "A smoother everyday flow, from adding an entry to reconciling accounts. Choose your accounting cycle, plan monthly, quarterly or yearly budgets, and review due entries on Home. Bill notes, account actions and large-ledger loading have also improved."],
@@ -418,7 +468,7 @@ function Roadmap() {
 
 function VersionNav({ selected, onPick }: { selected: string; onPick?: () => void }) {
   const { t } = useLang()
-  return <nav className="release-version-nav" aria-label={t("选择版本", "Choose a version")}>{VERSIONS.map(item => <a key={item.v} href={`#v${item.v}`} aria-current={item.v === selected ? "page" : undefined} onClick={onPick}><span>{item.v}</span>{item === VERSIONS[0] && <small>{t("测试中", "In testing")}</small>}</a>)}</nav>
+  return <nav className="release-version-nav" aria-label={t("选择版本", "Choose a version")}>{VERSIONS.map(item => <a key={item.v} href={`#v${item.v}`} aria-current={item.v === selected ? "page" : undefined} onClick={onPick}><span>{item.v}</span>{item === VERSIONS[0] && <small>{t("最新", "Latest")}</small>}</a>)}</nav>
 }
 
 function versionFromHash() { return VERSIONS.find(item => `#v${item.v}` === location.hash)?.v ?? VERSIONS[0].v }
@@ -444,7 +494,7 @@ export default function Changelog() {
       <div className="release-reading" id="release-reading">
         <div className="release-mobile-directory"><Sheet open={sheetOpen} onOpenChange={setSheetOpen}><SheetTrigger render={<Button variant="outline" className="w-full justify-start gap-2" />}><ListTree size={17} />{t("版本", "Version")} · {selected}</SheetTrigger><SheetContent side="left" className="w-80 overflow-y-auto" initialFocus={contentsFocus}><SheetHeader><SheetTitle ref={contentsFocus} tabIndex={-1}>{t("版本记录", "Version history")}</SheetTitle></SheetHeader><div className="px-4 pb-6"><VersionNav selected={selected} onPick={() => setSheetOpen(false)} /></div></SheetContent></Sheet></div>
     <article className="release-article" key={ver.v}>
-      <header className={`release-opening ${ver.screen ? "has-phone" : ""}`}><div><p className="release-date">{z ? ver.date[0] : ver.date[1]}</p><h2>Coast {ver.v}</h2>{ver.v === "1.1.1" && <p className="version-status">{t("未更新 · 测试中", "Not released · In testing")}</p>}<p className="release-intro">{z ? ver.intro[0] : ver.intro[1]}</p></div>{ver.screen && <div className="release-phone"><Device src={screen(ver.screen,lang)} alt={t("Coast 界面", "Coast app interface")} width={174} /></div>}</header>
+      <header className={`release-opening ${ver.screen ? "has-phone" : ""}`}><div><p className="release-date">{z ? ver.date[0] : ver.date[1]}</p><h2>Coast {ver.v}</h2><p className="release-intro">{z ? ver.intro[0] : ver.intro[1]}</p></div>{ver.screen && <div className="release-phone"><Device src={screen(ver.screen,lang)} alt={t("Coast 界面", "Coast app interface")} width={174} /></div>}</header>
       <div className="release-sections">{ver.sections.map(group => <section key={group.title[0]}><h3>{z ? group.title[0] : group.title[1]}</h3><div>{group.items.map(item => <div className="release-item" key={item[0]}><h4>{z ? item[0] : item[2]}</h4>{(z ? item[1] : item[3]) && <p>{z ? item[1] : item[3]}</p>}</div>)}</div></section>)}</div>
     </article>
     <Roadmap />

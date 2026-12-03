@@ -5,9 +5,9 @@ Coast App 的对外站点，托管在 GitHub Pages：https://eatlei.github.io/co
 | 页面 | 路径 | 说明 |
 |---|---|---|
 | 首页 | `/` | 产品小册、用户评价、原地体验、定价、FAQ |
-| 使用手册 | `/guide.html` | 可搜索的分章说明，含 v1.1.1 测试版功能与用法 |
+| 使用手册 | `/guide.html` | 可搜索的分章说明，含各版本新功能与用法 |
 | 隐私政策 | `/privacy.html` | App 内设置页与付费墙链接到这里，**文件名不能改** |
-| 更新日志 | `/changelog.html` | 常驻版本目录；v1.1.1 标注未更新、测试中 |
+| 更新日志 | `/changelog.html` | 常驻版本目录；最新一版标「最新」 |
 | 常见问题 | `/faq.html` | 功能范围、免费与 Pro、同步与数据 |
 | 联系方式 | `/contact.html` | 作者与产品联系入口 |
 
@@ -36,8 +36,8 @@ npm run build    # 产物在 dist/
 
 ## 素材
 
-`public/assets/screen-<name>.{zh,en}.webp` 为浅色 App 截图，`screen-<name>.{zh,en}.dark.webp` 为对应的深色截图。两种语言、两种外观共 44 张，来自 Coast 1.1.1（1364）的专用模拟器演示账本；网页外观切换时使用对应原图。
+`public/assets/screen-<name>.{zh,en}.webp` 为浅色 App 截图，`screen-<name>.{zh,en}.dark.webp` 为对应的深色截图。两种语言、两种外观共 48 张，ledger / assets / data / fire / fire-pro / capture / invest 来自 Coast 1.1.3 的模拟器演示账本（`--seed-showcase`），其余来自 1.1.1（1364）；网页外观切换时使用对应原图。
 
 `iphone-mockup.png` 来自 Apple Design Resources，保留官方边框与灵动岛；来源见 `public/assets/iphone-mockup-source.txt`。`difference-*-line.png` 为小火人主题插画，深色页面使用专用的 SVG 颜色与线条处理。`icon.png` 取自 App Store 应用图标。
 
-手册与首页详情弹窗共用 `Guide.tsx` 的内容；新增用法后应同步核对首页小册入口、`content/product.ts` 的免费 / Pro 范围和 FAQ。v1.1.1 当前仍标注「未更新 · 测试中」，正式发布时再调整状态。
+手册与首页详情弹窗共用 `Guide.tsx` 的内容；新增用法后应同步核对首页小册入口、`content/product.ts` 的免费 / Pro 范围和 FAQ。发版后同步更新日志、手册、FAQ 与隐私政策（新增联网请求、权限、通知都要写进隐私政策）。

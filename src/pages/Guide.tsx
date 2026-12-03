@@ -42,8 +42,8 @@ const GROUPS: Group[] = [
 {
   "id": "v1-1-1",
   "title": [
-    "v1.1.1（测试中）",
-    "v1.1.1 · In testing"
+    "v1.1.1 新功能",
+    "v1.1.1 features"
   ],
   "pages": [
     {
@@ -548,47 +548,92 @@ const GROUPS: Group[] = [
     },
     {
       "slug": "holdings",
+      "isNew": true,
       "title": [
         "投资持仓与收益（Pro）",
         "Holdings and returns (Pro)"
       ],
       "lead": [
-        "按份额和单价记投资，再核对你投了多少、当前值多少。",
-        "Track units and price, then compare contributions with current value."
+        "照着券商 App 逐笔记买卖，持仓、成本和收益由 Coast 推算。",
+        "Record trades as your broker shows them; Coast works out positions, cost and returns."
       ],
       "blocks": [
         {
+          "img": "invest",
+          "cap": [
+            "投资账户详情：总资产拆成持仓市值和可用资金，下面是每只持仓的盈亏",
+            "Investment account: total assets split into holdings and available cash, with gain or loss for each holding"
+          ]
+        },
+        {
+          "steps": [
+            [
+              "新建投资账户时先定「投什么」：A 股、港股、美股、场外基金、期权或其他。一个账户只记一类，港股、美股都有的券商建两个账户。",
+              "When creating an investment account, choose what it holds: China A-shares, Hong Kong, US, mutual funds, options or other. One account holds one kind; a broker with both Hong Kong and US stocks needs two accounts."
+            ],
+            [
+              "券商里本来就有的仓位，用「已有持仓」录进来：从可用资金里扣出它的市值，总资产不变。",
+              "Add positions you already own with Existing holding: its market value moves out of available cash, so total assets stay the same."
+            ],
+            [
+              "之后照券商成交单逐笔记：买入、卖出、现金分红、分红再投资、送转 / 拆股。买入时可以顺手从银行卡转钱进来，卖出时可以顺手转回别的账户。",
+              "Then record each trade from the broker's confirmation: buy, sell, cash dividend, reinvested dividend, bonus shares / split. When buying you can move cash in from a bank card; when selling you can move it out to another account."
+            ],
+            [
+              "隔一段时间点「和券商对账」，照券商显示的份额、成本和可用资金核一遍。",
+              "Every so often, use Reconcile with Brokerage to check units, cost and available cash against your broker."
+            ]
+          ]
+        },
+        {
           "list": [
             [
-              "打开投资账户详情，在持仓卡填写名称、代码、份额、单价和币种。份额与单价保留小数精度，不按普通记账金额强制截成两位。",
-              "Open an investment account and fill in the holding name, symbol, units, price and currency. Units and prices retain decimal precision rather than being limited to two decimal places."
+              "持仓、成本和收益都是从交易记录重放推算出来的，不是手填的结果：录错一笔，能在交易记录里找到是哪一笔。",
+              "Positions, cost and returns are replayed from your trade records rather than typed in, so a wrong entry can be found in the trade history."
             ],
             [
-              "填了支持的代码后，可查询并主动更新价格；也可以手动改份额或单价。检查价格日期和币种后再保存。",
-              "With a supported symbol, look up and refresh the price, or edit units / price manually. Check the price date and currency before saving."
+              "有代码的 A 股、港股、美股和基金，每天第一次打开 App 时自动查一次现价；也可以在「更新价格」页按代码查一遍，或照券商 App 手填。期权和没有代码的只能手填。差 30% 以上的价格保存前会再确认。",
+              "A-shares, Hong Kong and US stocks and funds with a symbol are priced automatically once a day when you first open the app. You can also look prices up on the Update Price page or type them from your broker. Options and holdings without a symbol are manual. A change of more than 30% asks for confirmation before saving."
             ],
             [
-              "在账户的「概览」查看投入本金与收益；持仓、查价和投资收益属于 Pro。普通投资账户记账、余额走势和每月进出仍免费。",
-              "Use the account Overview for contributions and returns. Holdings, price lookup and investment returns require Pro. Ordinary account entries, balance history and monthly flows remain free."
+              "账户概览按券商的叫法写：总资产 = 持仓市值 + 可用资金。余额走势换成收益走势：总值和本金两条线，中间的差就是赚的。",
+              "The overview uses brokerage terms: total assets = market value + available cash. The balance chart becomes a returns chart, with total value and contributions as two lines; the gap is your gain."
+            ],
+            [
+              "对不上时提示「账实不符」，差额可以拆成几笔真实账单；对账校正记在交易记录里、不计收支，记错了删掉就行。",
+              "A mismatch is flagged, and the difference can be split into real entries. Reconciliation corrections appear in the trade history, are not income or spending, and can simply be deleted if wrong."
+            ],
+            [
+              "场外基金买了还没确认份额时先按金额记，净值出来后一次确认；设了定投，到期一键记成待确认。",
+              "A fund purchase can be recorded by amount until units are confirmed, then confirmed in one go. With an investment plan, a due installment can be recorded as pending with one tap."
+            ],
+            [
+              "数据页的「投资」卡汇总几个投资账户的占比和持仓结构。",
+              "The Investments card on the Data tab summarises your investment accounts and their allocation."
             ]
           ]
         },
         {
           "tip": [
-            "这是手动维护的账户与价格查询工具，不是券商连接或交易执行服务。查价不会自动导入你的券商全部持仓，也不保证报价实时。",
-            "These are manually maintained accounts with price lookup, not brokerage connectivity or trade execution. Price lookup does not import all brokerage holdings or guarantee real-time quotes."
+            "股票涨跌不算收入，也不进储蓄率；现金分红单独算 FIRE 的被动收入。Coast 只记账，不连接券商、不能交易，买卖要去券商 App 操作。",
+            "Price gains are not income and do not affect your savings rate; cash dividends count as FIRE passive income. Coast only keeps records: it does not connect to brokers or place trades."
+          ]
+        },
+        {
+          "p": [
+            "持仓、查价、收益走势和对账属于 Pro。没记过买卖的投资账户仍可按普通账户记账、看余额走势，这部分免费。",
+            "Holdings, price lookup, the returns chart and broker reconciliation require Pro. An investment account without trades still works as an ordinary account with balance history for free."
           ]
         },
         {
           "related": [
             "account-detail",
             "assets",
+            "reconciliation",
             "pro"
           ]
         }
-      ,
-{"p": ["投资校准时，可明确选择把差额记为收益或亏损；不选择时沿用普通余额校准。该差额不作为消费、预算支出或新增本金。", "When reconciling an investment, explicitly choose whether to record the adjustment as gain or loss; otherwise it remains an ordinary balance adjustment. It is not consumption, budget spending or new principal."]},
-{"related": ["reconciliation"]}]
+      ]
     },
     {
       "slug": "custom-categories",
@@ -1429,12 +1474,6 @@ const slugFromHash = () => {
   return BY_SLUG.has(h) ? h : "v1-1-1"
 }
 
-const TESTING_TOPICS = new Set(["entry","home","budget","account-detail","assets","diff-assets","holdings","quick-capture","data","sync","personalize","tags","pro"])
-function VersionStatus({ slug }: { slug: string }) {
-  const { t } = useLang()
-  if (BY_SLUG.get(slug)?.group !== "v1-1-1" && !TESTING_TOPICS.has(slug)) return null
-  return <p className="version-status">{t("v1.1.1 · 未更新 · 测试中", "v1.1.1 · Not released · In testing")}</p>
-}
 
 function GuideSteps({ items }: { items: L[] }) {
   const { lang } = useLang()
@@ -1644,7 +1683,7 @@ export default function Guide() {
 
             <div className="font-sans text-xs font-bold uppercase tracking-[.12em] text-primary">{pick(groupTitle)}</div>
             <h2 className="manual-title">{pick(page.title)}{page.isNew && <span className="ml-3 rounded-full bg-primary px-2.5 py-1 align-middle text-xs font-semibold text-primary-foreground">New</span>}</h2>
-            <VersionStatus slug={slug} /><p className="manual-lead">{pick(page.lead)}</p>
+            <p className="manual-lead">{pick(page.lead)}</p>
 
             <div className="manual-body">{page.blocks.map(renderBlock)}</div>
 
@@ -1686,7 +1725,7 @@ export function EmbeddedGuide({ slug }: { slug: string }) {
   const navigate = (next: string) => { if (BY_SLUG.has(next)) setCurrent(next) }
   return <article className="embedded-guide" ref={root}>
     {current !== slug && <div className="embedded-guide-heading"><button type="button" onClick={() => setCurrent(slug)}><ChevronLeft size={15} />{t("返回本页", "Back to this topic")}</button><h3>{pick(page.title)}</h3></div>}
-    <VersionStatus slug={current} /><p className="embedded-guide-lead">{pick(page.lead)}</p>
+    <p className="embedded-guide-lead">{pick(page.lead)}</p>
     {page.blocks.map((block, i) => {
       if ("steps" in block) return <GuideSteps key={i} items={block.steps} />
       if ("table" in block) return <GuideTable key={i} data={block.table} />

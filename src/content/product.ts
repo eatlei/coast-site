@@ -1,4 +1,4 @@
-/** Website copy verified against Coast 1.1.1: PlanComparison and ProFeature. */
+/** Website copy verified against Coast 1.1.3: PlanComparison and ProFeature. */
 export type Copy = [string, string]
 export type Comparison = { label: Copy; free: Copy | null; pro: Copy }
 const yes: Copy = ["有", "Included"]
@@ -20,7 +20,7 @@ export const COMPARISON: Comparison[] = [
   { label: ["自定义记账周期", "Custom accounting cycle"], free: ["每月 1 日", "Day 1 of each month"], pro: ["自选 1—31 日", "Choose day 1–31"] },
   { label: ["月度回顾", "Monthly review"], free: ["一句话摘要", "One-line summary"], pro: ["完整版", "Full review"] },
   { label: ["复购洞察", "Repeat-buy insights"], free: null, pro: yes },
-  { label: ["投资按份额 × 单价记、按代码查价、本金与收益", "Investment units × price, symbol lookup, contributions and returns"], free: null, pro: yes },
+  { label: ["投资持仓：逐笔记买卖、每天查价、本金与收益、和券商对账", "Holdings: trade-by-trade records, daily prices, contributions and returns, broker reconciliation"], free: null, pro: yes },
   { label: ["分类", "Categories"], free: ["FI 分类", "FI categories"], pro: ["含自定义一级分类", "Custom top-level categories"] },
   { label: ["时薪看板与账单详情工时", "Hourly-rate dashboard and hours on entry details"], free: yes, pro: yes },
   { label: ["消费模拟：自由日推迟多久、要工作多久", "Spending simulation: freedom-date impact and work hours"], free: yes, pro: yes },
@@ -40,7 +40,7 @@ export const FREE_FEATURES: Copy[] = [
 ]
 export const PRO_FEATURES: Copy[] = [
   ["自定义每月记账起始日", "Custom monthly accounting start day"],
-  ["投资持仓、价格查询、本金与收益", "Holdings, price lookup, contributions and returns"],
+  ["投资持仓、每天查价、收益走势与对账", "Holdings, daily prices, returns chart and reconciliation"],
   ["自定义一级分类", "Custom top-level categories"],
   ["达成区间与收支试算", "Forecast range and What-If sliders"],
   ["场景保存与并排比较", "Saved scenarios and side-by-side comparisons"],
