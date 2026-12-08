@@ -13,7 +13,7 @@ type Version = { screen?: string; v: string; date: [string, string]; intro: [str
 
 const VERSIONS: Version[] = [
   {
-    v: "1.1.4",
+    v: "1.1.4", screen: "budget",
     date: ["2026 年 12 月", "December 2026"],
     intro: ["预算改成「先定总额，再分到各类」，设一次以后每期都有效；账单列表样式可以自己调，App 图标也有了名字。", "Budgets now start with a total that you split across categories, and a budget you set carries on to every period after it. You can also style the entry list your way, and app icons now have names."],
     sections: [
