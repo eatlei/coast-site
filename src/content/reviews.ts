@@ -1,17 +1,33 @@
-// Source: Apple lookup API across all 175 storefronts in Apple’s official localization list.
+// Source: Apple lookup API across every ISO 3166 region; 174 storefronts carry the app.
 // Counts are summed; average is weighted by each storefront’s rating count.
 export const APP_STORE_RATING = {
-  "average": 4.826086956521739,
-  "count": 23,
+  "average": 4.906976744186046,
+  "count": 43,
   "storefront": "worldwide",
-  "storefrontsChecked": 175,
-  "checkedAt": "2026-11-03"
+  "storefrontsChecked": 174,
+  "checkedAt": "2026-12-08"
 } as const
-// Source: Apple App Store CN customer-review RSS, fetched 2026-11-03.
+// Source: Apple App Store CN customer-review RSS, fetched 2026-12-08.
 // Excerpts are contiguous, verbatim passages. English copy is explicitly labelled as translated.
 export const APP_STORE_RATING_SOURCE = "https://apps.apple.com/app/id6793885422"
 export const APP_STORE_REVIEW_SOURCE = "https://apps.apple.com/cn/app/id6793885422?see-all=reviews"
 export const APP_STORE_REVIEWS = [
+  {
+    "id": "14856402945",
+    "author": "流浪小姐姐",
+    "rating": 5,
+    "date": "2026-11-30T20:12:11-07:00",
+    "quote": "记账app一个是要界面简洁好看，一个是要有丰富又有逻辑的功能，这个app都有了",
+    "en": "A tracking app needs two things: a clean, good-looking interface, and features that are rich and make sense. This app has both."
+  },
+  {
+    "id": "14784327918",
+    "author": ". 。0。.",
+    "rating": 5,
+    "date": "2026-11-12T22:58:25-07:00",
+    "quote": "页面简约没有广告，消费多少看的非常透彻",
+    "en": "A clean interface with no ads, and it shows exactly how much I spend."
+  },
   {
     "id": "14737783368",
     "author": "评论还要昵称那么麻烦",

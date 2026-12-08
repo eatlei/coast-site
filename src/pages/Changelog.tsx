@@ -13,6 +13,41 @@ type Version = { screen?: string; v: string; date: [string, string]; intro: [str
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.4",
+    date: ["2026 年 12 月", "December 2026"],
+    intro: ["预算改成「先定总额，再分到各类」，设一次以后每期都有效；账单列表样式可以自己调，App 图标也有了名字。", "Budgets now start with a total that you split across categories, and a budget you set carries on to every period after it. You can also style the entry list your way, and app icons now have names."],
+    sections: [
+      { title: ["预算", "Budgets"], items: [
+        ["先定总额，再分到各类", "每类一根滑杆，没分出去的归「其他」，总额和分类合计不再对不上；也可以一键按近 3 期花销或平均分配。", "Set a total, then split it", "One slider per category, and anything left unassigned goes to Other, so the total and the categories always add up. Or split in one tap based on the last 3 periods' spending, or evenly."],
+        ["设一次一直有效", "改额度默认「从本期起都用」；上期设了、本期还空着时，会提示沿用上期。", "Set once, keep it", "Changing an amount now applies from this period on by default. If last period had a budget and this one is empty, you'll be offered to carry it over."],
+        ["设置和详情各管各的", "默认额度集中在「预算设置」里管；详情页一屏只讲这一期：花了多少、超在哪一类。", "Settings and detail, each with one job", "Default amounts live in Budget Settings. The detail page focuses on this period: how much you've spent and which category is over."],
+        ["分类合计当总预算", "只设了分类预算的，可以一键用分类合计作总预算。", "Category sum as the total", "If you only set category budgets, use their sum as the total budget in one tap."],
+      ] },
+      { title: ["账单", "Entries"], items: [
+        ["账单列表样式自己定", "分割线、图标大小、图标底色和形状都能调，另有 5 套预设；所有列出账单的地方一起变（设置 → 账单列表显示）。", "Style the entry list", "Adjust dividers, icon size, icon background and shape, or pick one of 5 presets. Every list of entries follows the same style (Settings → Entry List Display)."],
+        ["下拉搜索", "在账单页往下拉就能搜索。", "Pull down to search", "Pull down on the Entries tab to search."],
+        ["缺账户的账单标出来", "漏了账户、转账缺一方的账单，副行用警示色标出来。", "Incomplete entries flagged", "Entries missing an account, or transfers missing one side, are flagged in a warning color."],
+        ["更多地方能写备注", "退款、报销、AA 收付款可以写备注；记转账时能联想以前转账的备注。", "Notes in more places", "Add notes to refunds, reimbursements and split-bill payments. Transfers now suggest notes from your earlier transfers."],
+        ["不再重复记账", "同一笔付款截了两次图，或截图加通知，不再记成两笔。", "No more duplicates", "The same payment captured twice, or by both screenshot and notification, is no longer recorded twice."],
+        ["周期账单按时结束", "到结束日期就算结束，不再显示下一期；结束当天那一期照常记上，之前漏记的，更新后会补上。", "Recurring entries end on time", "Recurring entries end on their end date and no longer show a next period. The period due on the end date is still recorded; if it was missed earlier, it is added after this update."],
+      ] },
+      { title: ["投资与计划", "Investments and plans"], items: [
+        ["补算过去月份（Pro）", "投资账户过去月份的总资产可以按月末收盘价补算，先看改前改后再写入。", "Recalculate past months (Pro)", "Recalculate past months' investment account totals with month-end closing prices, and review the before-and-after before saving."],
+        ["行情更全", "货币基金能查到价了；美股拆股当天的价格按比例折算。", "Better prices", "Money market funds now get prices, and US stock prices on a split day are adjusted by the split ratio."],
+        ["贷款一键校准", "贷款账户还停在合同总额时，计划详情会提示差多少，一键按剩余本金校准。", "Reconcile loans in one tap", "When a loan account still shows the full contract amount, the plan detail shows the difference and reconciles to the remaining principal in one tap."],
+      ] },
+      { title: ["数据", "Data"], items: [
+        ["月度回顾看配速", "月度回顾也会告诉你比上月同期多花还是少花，以及照这个速度到月底会花多少。", "Pace in the monthly review", "The monthly review now compares spending with the same point last month and projects where you'll end the month at this pace."],
+      ] },
+      { title: ["图标与手感", "Icons and feel"], items: [
+        ["App 图标有了名字", "珊瑚、丁香、极光、线稿。11 月 4 日前买过会员或用兑换码领过会员的老用户，可以换上专属的「元老」图标。", "Named app icons", "Coral, Lilac, Aurora and Outline. If you bought Pro or redeemed a code before November 4, you can switch to the exclusive OG icon."],
+        ["按下有反馈", "可点的摘要卡按下有反馈，分段控件切换有轻震；12 月的落雪在滑动时先停下，滑起来更顺。", "Tactile feedback", "Tappable summary cards respond when pressed, and segmented controls give a light haptic. December's snowfall pauses while you scroll, so scrolling stays smooth."],
+        ["填到一半不丢", "选标签时面板不再上下跳；切出去查个数再回来，填到一半的内容不会丢；换了的分类图标能存住。", "Nothing lost halfway", "The tag picker no longer jumps. Switch away to check a number and come back without losing what you've typed, and changed category icons are saved."],
+        ["文案更正", "修正了一些写错的设置路径、按钮和报错文案。", "Copy fixes", "Fixed some incorrect settings paths, button labels and error messages."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.3", screen: "invest",
     date: ["2026 年 12 月", "December 2026"],
     intro: ["投资账户能记持仓了：一个账户放多只股票或基金，买卖、分红、送转逐笔记下，持仓、成本和收益都从交易记录推算；有代码的每天自动查一次现价。储蓄率、预算和月度回顾也不再拿没过完的本月下结论。投资持仓与收益属于 Pro。", "Investment accounts now track holdings: keep several stocks or funds in one account, record buys, sells, dividends and share changes one by one, and let positions, cost and returns be calculated from those records. Holdings with a symbol get a fresh price once a day. Savings rate, budgets and the monthly review no longer judge a month that is not over yet. Holdings and returns require Pro."],

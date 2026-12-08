@@ -76,8 +76,8 @@ const GROUPS: Group[] = [
                 "Period budgets"
               ],
               [
-                "额度、结转和智能方案",
-                "Limits, carryover and smart plans"
+                "总额、分类和智能预算",
+                "Totals, categories and Smart Budget"
               ],
               "budget"
             ],
@@ -1261,12 +1261,12 @@ const GROUPS: Group[] = [
       },
       {
         slug: "budget",
-        title: ["预算：让过去的你帮你算", "Budgets from your own history"],
-        lead: ["拉表格手动算预算，大多坚持不了几个月。Coast 直接从你的历史里算，你只需要决定要不要再收紧一点。", "Budget spreadsheets rarely survive a few months. Coast works it out from your history; you just decide how much tighter to go."],
+        title: ["预算：先定总额，再分到各类", "Budgets: set a total, then split it"],
+        lead: ["拉表格手动算预算，大多坚持不了几个月。在 Coast 里设一次就一直有效，分到各类时还能照着过去的花销来，你只需要决定要不要再收紧一点。", "Budget spreadsheets rarely survive a few months. In Coast you set a budget once and it keeps going, and splitting it can follow your past spending; you just decide how much tighter to go."],
         blocks: [
-{"p": ["在预算页切换月、季或年，分别设置总额度、分类额度、单期调整和结转。总预算免费；分类预算和配速推演属于 Pro。", "Switch between month, quarter and year on Budget and configure each period’s total, categories, exceptions and carryover. Total budgets are free; category budgets and pace projections require Pro."]},
-{"steps": [["先选要修改的月份、季度或年份，再进入额度编辑。可以只改这一期，也可以从本期起调整默认额度；更早的设置和其他单期例外会保留。", "Choose the month, quarter or year before editing. Change only that period or adjust the default from that period onward; earlier settings and other exceptions are preserved."], ["需要沿用额度时，复制上一期；要提前规划时，直接选择未来周期。年度规划按当前粒度生成十二个月或四个季度的总预算。", "Copy the previous period to reuse limits, or select a future period to plan ahead. Year planning creates totals for twelve months or four quarters, depending on the chosen granularity."], ["在智能方案中比较平均、中位数、最低值或主动收紧。建议基于之前三个已经结束的周期，月预算看月、季预算看季、年预算看年。", "Compare average, median, minimum or tighter smart plans. Suggestions use the previous three completed periods at the selected granularity: months, quarters or years."]]},
-{"p": ["结转开启后，上一期结余累加到下一期，超支会扣减下一期的可用额度。负可用额不会显示成「预算内」。分类分配需要调整时，可用再平衡；独立设置的总预算不会被改写。", "Carryover adds a prior surplus to the next period and deducts overspending from the next available limit. A negative available amount is not within budget. Rebalance category allocations without overwriting an independently set total budget."]},
+{"p": ["在预算页切换月、季或年。思路是「先定总额，再分到各类」：总预算是上限，各类从里面分，没分出去的自动归「其他」，总额和分类合计永远对得上。总预算免费；分类预算和配速推演属于 Pro。", "Switch between month, quarter and year on Budget. Set a total first, then split it: the total budget is the ceiling, categories are carved out of it, and whatever is left unassigned goes to Other, so the total and the categories always add up. Total budgets are free; category budgets and pace projections require Pro."]},
+{"steps": [["先定总额，再点「分到各类」：每类一根滑杆，多出或不够的钱从「其他」里进出，总额不变。也可以一键按近 3 期花销或平均分；只设过分类预算的，可以直接用分类合计当总预算。", "Set the total, then tap Split by category: each category gets a slider, and money moves in and out of Other while the total stays the same. Or split in one tap by the last 3 periods or equally. If you only have category budgets, use their sum as the total."], ["改额度默认「从本期起都用」，设一次以后每期都有效；只想改某一期，在分配页点那一类的名字，只改这一期。上期设了、本期还空着时，会提示沿用上期。", "Changing an amount applies from this period on by default, so you set it once. To change just one period, tap the category name in the split view. If last period had a budget and this one is empty, you'll be offered to carry it over."], ["默认额度集中在「预算设置」里管，单独改过的那几期也列在这里，左滑可以恢复默认。智能预算按最近 3 个完整周期的实际花销给一版建议，参考基准可选平均、中位数或最省的一期，还能再收紧一些；先预览，确认后才写入。", "Default amounts live in Budget Settings, along with the periods you changed individually — swipe left to restore the default. Smart Budget suggests amounts from the last 3 completed periods, based on the Average, the Median or the Lowest period, with an option to go leaner than history. You preview first; nothing is saved until you confirm."]]},
+{"p": ["预算详情一屏只讲这一期：花了多少、还剩多少、超在哪一类。结余结转开启后，上一期结余累加到本期，超支从下一期额度扣除；负可用额不会显示成「预算内」。", "The budget detail focuses on this period: what you've spent, what's left and which category is over. With carryover on, last period's surplus adds to this one and overspending comes out of the next; a negative available amount is never shown as within budget."]},
 {"p": ["未入账计划按真实排期预留，暂停、结束日期、单期调整和不计预算标记会影响预留；贷款只把利息计入支出。到期等待确认的计划仍会预留，入账后移除对应预留。", "Unbooked plans reserve amounts according to their schedules, pauses, end dates, period overrides and budget exclusions. Only loan interest counts as spending. Due pending periods remain reserved until their entry replaces the reserve."]},
 {"p": ["批量应用遇到缺失汇率时，先补齐再应用，不会只改一半。保存失败时保留草稿，修正问题后可以重试。账单页的半年展示独立于预算，不会生成半年额度。", "Complete missing exchange rates before a bulk apply; it does not apply only part of the changes. Failed saves keep the draft for retry. The ledger’s half-year display does not create a half-year budget."]},
 {"related": ["accounting-period", "booking-confirmation", "home", "pro"]},
@@ -1449,6 +1449,8 @@ const GROUPS: Group[] = [
             ["FIRE 进度和空状态新增小火人反馈；首次引导展示记账、资产与 FIRE 的关系。老用户升级可看到更新介绍，在设置里也能重看。", "New Flame feedback appears with FIRE progress and empty states. Onboarding connects entries, assets and FIRE; returning users can revisit the update introduction in Settings."],
             ["设置分成记账、分类与币种、预算与目标、外观、通用、支持六组，顶部有搜索框：搜「汇率」「默认账户」「图标」都能直达那一页。", "Settings is grouped into six sections with a search field on top — search \"exchange rate\", \"default account\" or \"icons\" to jump straight there."],
             ["设置 → 外观 → 图标：分类图标的底座可以换成圆形、圆角方形、叶片、水滴或花朵；「我的图标」上传自己的图片，相册里一次最多选 30 张；有整套图标就用「从文件夹导入」，文件名直接当图标名，一次最多 200 张。", "Settings → Appearance → Icons: give category icons a circle, rounded square, leaf, drop or flower backing; upload your own images under My Icons, up to 30 at a time from Photos — or use Import from Folder for a whole icon set, named after each file, up to 200 at a time."],
+            ["设置 → 账单列表显示：分割线、图标大小、图标底色和形状都能调，也可以直接套 5 套预设（简洁、清单、圆形徽章、彩色方块、紧凑）；每行显示时间、账户、分类还是备注也能自己开关。预览钉在页面顶上，改一下马上看到；首页、日历、搜索、账户详情等所有列出账单的地方一起变。", "Settings → Entry List Display: adjust dividers, icon size, icon background and shape, or apply one of 5 presets (Clean, List, Badges, Color Tiles, Compact). You can also choose whether each row shows the time, account, category or note. A pinned preview at the top shows every change right away, and every list of entries — Home, calendar, search, account details — follows the same style."],
+            ["App 图标可以换：珊瑚、丁香、极光、线稿；11 月 4 日前买过会员或用兑换码领过会员的老用户，另有专属的「元老」图标。", "Change the app icon: Coral, Lilac, Aurora or Outline. If you bought Pro or redeemed a code before November 4, there's also the exclusive OG icon."],
             ["记账偏好里可以分别设支出、收入的默认账户；切到「收入」时，记账面板会换成收入的那个。", "In Entry Preferences, set separate default accounts for spending and income; switching to Income in the entry panel uses the income one."],
             ["还没决定要不要会员？设置里「用示例数据体验」：演示账本里全部会员功能都打开，并标着「会员」，退出后你的真实数据不受影响。", "Not sure about Pro yet? Settings → Try with sample data: every Pro feature is open in the demo ledger, marked Pro, and your real data isn't touched."],
             ["有问题或想要的功能：设置 → 关于 → 联系我，邮箱、X、小红书都在那里。", "Questions or feature ideas: Settings → About → Get in Touch has email, X and Xiaohongshu."],
