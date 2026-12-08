@@ -1,4 +1,4 @@
-/** Website copy verified against Coast 1.1.3: PlanComparison and ProFeature. */
+/** Website copy verified against Coast 1.1.4: PlanComparison and ProFeature. */
 export type Copy = [string, string]
 export type Comparison = { label: Copy; free: Copy | null; pro: Copy }
 const yes: Copy = ["有", "Included"]

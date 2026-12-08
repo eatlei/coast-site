@@ -10,9 +10,9 @@ import { MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, useLang } from "@/lib/i18n"
 const FAQ: [string, string, string, string][] = [
   [
     "最近几版更新了什么？",
-    "1.1.3 主打投资持仓：一个投资账户放多只股票或基金，逐笔记买卖、分红、送转，有代码的每天自动查一次现价，还能和券商对账（Pro）；本月储蓄率在工资到账前改为预估。1.1.2 给 FIRE 页加了互动介绍，截图记账和入账确认更快。1.1.1 带来记账周期、月 / 季 / 年预算、到期计划确认和账单图文笔记。逐条说明见更新日志。",
+    "1.1.4 把预算改成「先定总额，再分到各类」，设一次以后每期都有效；账单列表的分割线、图标大小和底色可以自己调，App 图标也有了名字。1.1.3 主打投资持仓：一个投资账户放多只股票或基金，逐笔记买卖、分红、送转，有代码的每天自动查一次现价，还能和券商对账（Pro）。1.1.2 给 FIRE 页加了互动介绍，截图记账和入账确认更快。逐条说明见更新日志。",
     "What changed in recent versions?",
-    "1.1.3 adds investment holdings: several stocks or funds per account, trade-by-trade buys, sells, dividends and share changes, a daily price refresh for holdings with a symbol, and reconciliation with your broker (Pro). This month's savings rate is estimated until payday. 1.1.2 adds an interactive FIRE introduction and faster screenshot capture and entry confirmation. 1.1.1 brought accounting cycles, monthly / quarterly / yearly budgets, due-plan confirmation and bill notes. See the changelog for details."
+    "1.1.4 turns budgets into a total that you split across categories, and a budget you set carries on to every period after it. You can style the entry list's dividers, icon size and background, and app icons now have names. 1.1.3 adds investment holdings: several stocks or funds per account, trade-by-trade buys, sells, dividends and share changes, a daily price refresh for holdings with a symbol, and reconciliation with your broker (Pro). 1.1.2 adds an interactive FIRE introduction and faster screenshot capture and entry confirmation. See the changelog for details."
   ],
   [
     "免费版能用多久？哪些要 Pro？",
