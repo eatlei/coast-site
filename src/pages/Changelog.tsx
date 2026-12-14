@@ -9,12 +9,33 @@ import { BASE, screen, useLang } from "@/lib/i18n"
 /** [中文标题, 中文说明, 英文标题, 英文说明]；说明可为空 */
 type Item = [string, string, string, string]
 type Section = { title: [string, string]; items: Item[] }
-type Version = { screen?: string; v: string; date: [string, string]; intro: [string, string]; sections: Section[] }
+type Version = { includes?: string; screen?: string; v: string; date: [string, string]; intro: [string, string]; sections: Section[] }
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.6", includes: "1.1.5",
+    date: ["2026 年 12 月 14 日", "December 14, 2026"],
+    intro: ["今年的被动收入，够你过多少天？打开「我的自由年报」，从第一笔账翻到今天，看看这一年赚了多少、花了多少，又留下了多少。", "How many days of living expenses did your passive income cover this year? Open My Year in FIRE to look back at what you earned, spent and saved in 2026 so far."],
+    sections: [
+      { title: ["2026 我的自由年报（限时）", "My Year in FIRE 2026 · Limited time"], items: [
+        ["从账单首页打开", "年报免费开放。轻点画面就能翻到下一页，也可以往回滑。关掉首页入口后，仍可在设置里找到「我的自由年报」。", "Start on the home screen", "The report is free. Tap to turn the page or swipe back to revisit a number. If you dismiss the banner, you can still open My Year in FIRE in Settings."],
+        ["算算能覆盖多少天", "如果今年每个月都记了支出，也记过被动收入，汇率齐全时就能看到这笔收入按日均开销能用多少天。", "Count the days", "With passive income, expenses in every month so far and all exchange rates available, Coast shows how many days of average spending that income covered."],
+        ["分享前先看一眼", "最后一页可以预览分享图。具体金额、账户名和支出分类都不会出现在图上。", "Preview your share card", "On the last page, preview the card before sharing it. Exact amounts, account names and spending categories stay private."],
+      ] },
+      { title: ["记账与对账", "Entries and balances"], items: [
+        ["小票商户识别", "截图记账会优先从小票抬头找商户名，减少把表头、车牌或司机评分当成商户名的情况。", "Merchant names on receipts", "Coast looks at the top of a receipt for the merchant name, so it’s less likely to pick a column heading, licence plate or driver rating."],
+        ["转账与手续费", "修复了编辑手续费时可能误删原转账的问题。批量修改转账日期时，关联的手续费也会一起改期。", "Transfers and fees", "Editing a fee could sometimes delete the original transfer. That’s fixed, and changing transfer dates in bulk now moves the linked fees too."],
+        ["账期第一天的账单", "算资产变化时，账期第一天零点的交易和余额校准会计入新一期，避免漏算这笔变化。", "Entries at midnight", "Transactions and balance adjustments at midnight on the first day of a period now count towards that period’s change in assets."],
+      ] },
+      { title: ["首页与数据", "Home and Data"], items: [
+        ["先处理待确认的账单", "有待办时，「入账确认」会排在年报前面。iOS 18 上也调整了卡片位置，避免「记一笔」挡住操作按钮。", "Easier access to the Booking Inbox", "Pending entries appear above the year in review. On iOS 18, the inbox also moves up to keep its buttons clear of the floating add button."],
+        ["切换页面更顺畅", "减少了同步时首页的重复计算，修复了返回账单页时顶部卡片偶尔变形、数据页有时一直显示加载中的问题。", "Smoother tab switching", "Coast does less work on the home screen during sync. We also fixed cases where the top card changed shape when you returned to your entries or the Data tab stayed on the loading screen."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.5", screen: "capture",
-    date: ["2026 年 12 月", "December 2026"],
+    date: ["2026 年 12 月 14 日", "December 14, 2026"],
     intro: ["早晚坐地铁，或是又买了一杯同样的咖啡，金额相同也可能是两笔消费。截图记账遇到疑似重复的记录时，会先提醒你，由你决定要不要再记一笔。", "Two subway rides or a second cup of coffee can cost exactly the same. If a screenshot looks like a purchase you’ve already logged, Coast flags the match and lets you decide whether to save another entry."],
     sections: [
       { title: ["快捷记账", "Quick Capture"], items: [
@@ -513,7 +534,6 @@ const ROADMAP: { tier: "free" | "pro"; zh: [string, string]; en: [string, string
   { tier: "free", zh: ["多维度分析", "分类、账户、标签、时段，任意两个维度交叉着看：出差标签下的餐饮，信用卡上的固定支出，今年 vs 去年同期。同一份账，想从哪个角度切都行——数据本来就是你的，怎么看也该由你定。"], en: ["Analysis in every dimension", "Cross any two of category, account, tag and period: dining under the Business Trip tag, fixed costs on the credit card, this year against last. One ledger, any angle — it's your data; how you look at it should be your call."] },
   { tier: "pro", zh: ["家庭共享账本", "两个人一本账，一个自由日。各记各的，合起来看；谁付了什么、家里的净资产、离目标还有多远，两台手机上是同一个数——通过 iCloud 共享，数据仍然不经过任何服务器。"], en: ["Shared household ledger", "Two people, one ledger, one freedom date. Log separately, see it together: who paid what, the household's net worth, how far to go — the same numbers on both phones, shared through iCloud with no server in between."] },
   { tier: "free", zh: ["储蓄目标", "自由日太远，中间得有里程碑：六个月的应急金、一笔首付、下一次旅行。每个目标一条进度、一个日期，和总目标用同一套算法——你会知道这个月的每一笔存款，具体在推动哪一个。"], en: ["Savings goals", "Freedom is far; you need milestones on the way: six months of emergency fund, a down payment, the next trip. Each goal gets its own progress and date, on the same math as the big one — so you know exactly which goal this month's savings just moved."] },
-  { tier: "free", zh: ["年度总结", "一年过去，一页说清：花了多少、存了多少、哪个月最克制、自由日往前挪了几天。做成可以分享的样子——给自己复盘，也给别人看看你走了多远。"], en: ["Year in review", "A year, on one page: what you spent, what you saved, your most disciplined month, how many days your freedom date moved. Made to share — a review for you, and proof of how far you've come."] },
   { tier: "free", zh: ["AA 分账：拍照识别", "一张小票拍下来，菜品自动逐行认出，谁点了什么勾一下就分好——不用再手动敲每一项。识别在手机本地完成，不上传。"], en: ["Split bills from a photo", "Snap the receipt, every line item is recognised, tick who had what and the split is done — no more typing each item. Recognition runs on your phone; nothing is uploaded."] },
 ]
 
@@ -534,7 +554,9 @@ export default function Changelog() {
   const z = lang === "zh"
   const [selected, setSelected] = useState(versionFromHash)
   useEffect(() => { const update = () => { if (location.hash !== "#roadmap") setSelected(versionFromHash()) }; window.addEventListener("hashchange",update); return () => window.removeEventListener("hashchange",update) }, [])
-  const ver = VERSIONS.find(item => item.v === selected)!
+  const current = VERSIONS.find(item => item.v === selected)!
+  // 合并发布的版本一起展示，旧版本的独立链接仍可直接打开。
+  const releases = [current, ...VERSIONS.filter(item => item.v === current.includes)]
   const [sheetOpen, setSheetOpen] = useState(false)
   const contentsFocus = useRef<HTMLHeadingElement>(null)
   const previousVersion = useRef(selected)
@@ -549,10 +571,12 @@ export default function Changelog() {
       <aside className="release-sidebar"><div className="manual-sidebar-inner"><p className="release-directory-label">{t("版本记录", "Version history")}</p><VersionNav selected={selected} /></div></aside>
       <div className="release-reading" id="release-reading">
         <div className="release-mobile-directory"><Sheet open={sheetOpen} onOpenChange={setSheetOpen}><SheetTrigger render={<Button variant="outline" className="w-full justify-start gap-2" />}><ListTree size={17} />{t("版本", "Version")} · {selected}</SheetTrigger><SheetContent side="left" className="w-80 overflow-y-auto" initialFocus={contentsFocus}><SheetHeader><SheetTitle ref={contentsFocus} tabIndex={-1}>{t("版本记录", "Version history")}</SheetTitle></SheetHeader><div className="px-4 pb-6"><VersionNav selected={selected} onPick={() => setSheetOpen(false)} /></div></SheetContent></Sheet></div>
-    <article className="release-article" key={ver.v}>
-      <header className={`release-opening ${ver.screen ? "has-phone" : ""}`}><div><p className="release-date">{z ? ver.date[0] : ver.date[1]}</p><h2>Coast {ver.v}</h2><p className="release-intro">{z ? ver.intro[0] : ver.intro[1]}</p></div>{ver.screen && <div className="release-phone"><Device src={screen(ver.screen,lang)} alt={t("Coast 界面", "Coast app interface")} width={174} /></div>}</header>
-      <div className="release-sections">{ver.sections.map(group => <section key={group.title[0]}><h3>{z ? group.title[0] : group.title[1]}</h3><div>{group.items.map(item => <div className="release-item" key={item[0]}><h4>{z ? item[0] : item[2]}</h4>{(z ? item[1] : item[3]) && <p>{z ? item[1] : item[3]}</p>}</div>)}</div></section>)}</div>
-    </article>
+    {releases.map(ver => (
+      <article className="release-article" key={ver.v}>
+        <header className={`release-opening ${ver.screen ? "has-phone" : ""}`}><div><p className="release-date">{z ? ver.date[0] : ver.date[1]}</p><h2>Coast {ver.v}</h2><p className="release-intro">{z ? ver.intro[0] : ver.intro[1]}</p></div>{ver.screen && <div className="release-phone"><Device src={screen(ver.screen,lang)} alt={t("Coast 界面", "Coast app interface")} width={174} /></div>}</header>
+        <div className="release-sections">{ver.sections.map(group => <section key={group.title[0]}><h3>{z ? group.title[0] : group.title[1]}</h3><div>{group.items.map(item => <div className="release-item" key={item[0]}><h4>{z ? item[0] : item[2]}</h4>{(z ? item[1] : item[3]) && <p>{z ? item[1] : item[3]}</p>}</div>)}</div></section>)}</div>
+      </article>
+    ))}
     <Roadmap />
       </div>
     </div>

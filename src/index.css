@@ -840,6 +840,7 @@
 .manual-pagination { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; border-top: 1px solid var(--doc-line); margin-top: 64px; padding-top: 24px; }
 .manual-page-link { padding: 10px 0; line-height: 1.7; }
 .manual-page-link:hover { color: var(--primary); }
+.release-article + .release-article { margin-top: 36px; border-top: 1px solid var(--doc-line); padding-top: 64px; }
 .release-opening { max-width: 740px; margin-inline: auto; }
 .release-opening.has-phone { display: grid; grid-template-columns: minmax(0,1fr) 238px; align-items: center; gap: 72px; max-width: 1020px; margin-bottom: 72px; }
 .release-date { color: var(--primary); font-size: 13px; }
