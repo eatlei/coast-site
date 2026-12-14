@@ -13,6 +13,27 @@ type Version = { screen?: string; v: string; date: [string, string]; intro: [str
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.5", screen: "capture",
+    date: ["2026 年 12 月", "December 2026"],
+    intro: ["早晚坐地铁，或是又买了一杯同样的咖啡，金额相同也可能是两笔消费。截图记账遇到疑似重复的记录时，会先提醒你，由你决定要不要再记一笔。", "Two subway rides or a second cup of coffee can cost exactly the same. If a screenshot looks like a purchase you’ve already logged, Coast flags the match and lets you decide whether to save another entry."],
+    sections: [
+      { title: ["快捷记账", "Quick Capture"], items: [
+        ["自己决定是否入账", "手动截图记账时，核对后可以继续保存。自动截图识别出的疑似重复项会留在「入账确认」里。如果确实是两笔，点「仍然入账」就能保留这笔。", "Keep both purchases", "When you capture a screenshot manually, you can review the match and save the new entry. Automatic captures send possible duplicates to the Booking Inbox. Tap “Record Anyway” to keep both."],
+        ["直接点选要改的那一行", "在「入账确认」里，点一下要改的那一行就能编辑。也修复了部分设备上点「完成」按钮文字旁边没有反应的问题。", "Tap a row to edit", "In the Booking Inbox, tap the row you want to change. We also fixed an issue on some devices where the Done button ignored taps beside its label."],
+        ["外币收款通知", "改进了收款通知的识别，减少把收入记成支出或认错币种的情况。", "Incoming payments", "Coast is better at identifying the currency in payment notifications and recognising incoming payments as income."],
+      ] },
+      { title: ["数据与预算", "Data and budgets"], items: [
+        ["按标签看支出", "数据页用颜色区分标签。「常买」看板汇总了近 12 个月的购买记录。", "Spending by tag", "Colour-coded tags make spending easier to scan in Data. Repeat Buys brings together your purchases from the past 12 months."],
+        ["多币种预算", "修复了汇率暂缺时部分预算可能被清零、部分「其他」额度计算不准的问题。", "Budgets in multiple currencies", "Fixed cases where a missing exchange rate could reset a budget to zero or give the wrong amount for Other."],
+        ["FIRE 互动教程", "用同一个例子对比五种 FIRE 路径，看看不同选择会怎样影响你的自由日。", "Interactive FIRE guide", "Compare five paths to FIRE using the same example and see how each choice affects your freedom date."],
+      ] },
+      { title: ["同步与隐私", "Sync and privacy"], items: [
+        ["看清同步进度", "iCloud 同步时能看到正在上传还是下载。能估算剩余笔数时，还会显示下载百分比。", "iCloud sync progress", "See whether iCloud is uploading or downloading. When Coast can estimate how many entries are left, it also shows the download percentage."],
+        ["隐藏余额时也隐藏图表", "隐藏账户余额后，相关走势图和持仓占比也会一起隐藏。", "Hide charts with balances", "Hiding a balance now hides the related charts and portfolio weights too."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.4", screen: "budget",
     date: ["2026 年 12 月", "December 2026"],
     intro: ["预算改成「先定总额，再分到各类」，设一次以后每期都有效；账单列表样式可以自己调，App 图标也有了名字。", "Budgets now start with a total that you split across categories, and a budget you set carries on to every period after it. You can also style the entry list your way, and app icons now have names."],
