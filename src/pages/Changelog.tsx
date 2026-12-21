@@ -13,6 +13,42 @@ type Version = { includes?: string; screen?: string; v: string; date: [string, s
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.8",
+    date: ["2026 年 12 月 21 日", "December 21, 2026"],
+    intro: ["早上用 iPhone 记了地铁费，晚上在 iPad 上对账。这次更新让两台设备更好地接上彼此的记录，也给 Coast 的小火焰换了新造型。", "Log a subway ride on your iPhone in the morning and check your spending on your iPad at night. This update helps keep both devices in sync and gives the Coast flame a fresh look."],
+    sections: [
+      { title: ["iCloud 同步", "iCloud sync"], items: [
+        ["换设备时少记重账", "新设备下载账本时，Coast 会暂缓创建默认账户和补记周期账单，减少同一个账户出现两次、同一期账单重复入账的情况。", "Fewer duplicates on a new device", "While your ledger downloads, Coast waits before creating default accounts or adding overdue recurring entries. This helps avoid duplicate accounts and payments."],
+        ["保留账户和期初余额", "修复了合并重复账户时可能丢失期初余额、净资产重复计算的问题。删掉默认账户后，自己新建的同名账户也会保留。", "More accurate account balances", "Merging duplicate accounts could lose an opening balance or count an account twice in your net worth. Both issues are fixed. You can also reuse the name of a deleted default account."],
+        ["上传失败时及时备份", "如果 iCloud 上传持续失败超过一天，「设置 → 数据与备份」会显示提醒。打开「iCloud 同步详情」查看原因，或到「备份与恢复」点「立即备份」，先保存本机的账本。", "Back up when uploads stall", "If iCloud uploads keep failing for over a day, look for an alert in Settings → Data & Backup. Check the sync details for the cause, or choose Back Up Now under Backup & Restore to save a copy of your ledger."],
+      ] },
+      { title: ["App 图标", "App icons"], items: [
+        ["小火焰换新了", "默认图标用上了欢迎页里的蓝色小火焰。珊瑚、丁香、极光、线稿、FIRE 小火人和钱包也都更新了浅色和深色外观。原来的选择会保留，想换一款可以到「设置 → 主题与外观」里挑选。", "A new look for the flame", "The blue flame from the welcome tour is now the default icon. Coral, Lilac, Aurora, Outline, FIRE and Wallet have new light and dark designs too. Your selection stays in place. To switch, go to Settings → Theme & Appearance."],
+      ] },
+    ],
+  },
+  {
+    v: "1.1.7",
+    date: ["2026 年 12 月 20 日", "December 20, 2026"],
+    intro: ["工作日的地铁费、每隔两周的固定开销、每月第一个周一的还款，都能按自己的节奏自动记账了。", "Set up recurring entries for weekday commutes, expenses every two weeks or a payment on the first Monday of each month."],
+    sections: [
+      { title: ["计划与查账", "Schedules and search"], items: [
+        ["自定义周期", "在计划中心新建周期账单时，可以选周一至周五、每隔几天或每月第几个周几。基金定投也可以只在周一至周五提醒。", "Custom schedules", "Schedule entries for weekdays, every few days or a specific weekday of the month. Fund investment reminders can also skip weekends."],
+        ["多设备使用前先更新", "如果用 iCloud 同步，请先把所有设备上的 Coast 都更新到 1.1.7 或更高版本，再使用自定义周期或工作日定投。旧版可能按月多记一笔。", "Update all devices first", "If you use iCloud sync, update Coast to 1.1.7 or later on all devices before using custom schedules or weekday investment reminders. Older versions may add an extra monthly entry."],
+        ["按账户看日历", "收支日历可以只看一张卡。遇到组合支付，只统计这张卡实际支付的部分。搜索备注和账单笔记时，结果会高亮显示匹配的文字。", "Check one account at a time", "Filter the calendar by account. For a split payment, only the amount paid from that account counts. Search results now highlight matching text in memos and notes."],
+      ] },
+      { title: ["隐私与外观", "Privacy and appearance"], items: [
+        ["应用锁", "每台设备都能单独开启应用锁。打开 Coast 或从后台返回时，可用面容 ID、触控 ID 或设备密码解锁。", "App Lock", "Turn on App Lock separately on each device. Use Face ID, Touch ID or your device passcode when you open Coast or return to it."],
+        ["账户与标签", "账户卡片可以自选配色和纹理。标签新增斜纹、波点、格纹和波浪底纹，记账时也能看到选好的样式。", "Account cards and tags", "Choose colours and textures for account cards. Tags now come in stripes, dots, checks and waves, and keep their style when you add an entry."],
+        ["iPad 分栏", "宽屏下，资产和设置页面可以左右分栏。还可以在设置里搜索，直接打开要找的选项。", "Side by side on iPad", "Assets and Settings use two columns when there’s room. Search in Settings to jump straight to an option."],
+      ] },
+      { title: ["自由倒计时与日常修复", "FIRE goals and fixes"], items: [
+        ["分别设置倒计时目标", "App 和小组件可以各选一个目标。标准 FI 和 Lean FI 免费，Coast FIRE 和 Barista FIRE 需会员解锁。", "Separate countdown goals", "Choose different goals for the app and the widget. Standard FI and Lean FI are free. Coast FIRE and Barista FIRE require Pro."],
+        ["编辑账单更顺手", "修复了清空备注时金额卡片跳动、修改分期到期日影响实际入账日期，以及跨月后首页数据未及时刷新的问题。", "Smoother editing", "Fixed a jumping amount card when clearing a memo, changes to instalment due dates affecting the actual entry date, and stale home screen figures at the start of a new month."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.6", includes: "1.1.5",
     date: ["2026 年 12 月 14 日", "December 14, 2026"],
     intro: ["今年的被动收入，够你过多少天？打开「我的自由年报」，从第一笔账翻到今天，看看这一年赚了多少、花了多少，又留下了多少。", "How many days of living expenses did your passive income cover this year? Open My Year in FIRE to look back at what you earned, spent and saved in 2026 so far."],
