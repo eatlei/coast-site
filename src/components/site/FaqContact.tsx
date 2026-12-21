@@ -1,8 +1,8 @@
 import * as React from "react"
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
+import { ArrowUpRight, Check, ChevronDown, Copy, Mail } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { H2, Lead, Section, Tag } from "@/components/site/Blocks"
-import { MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, useLang } from "@/lib/i18n"
+import { BASE, MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, useLang } from "@/lib/i18n"
 
 // 首页里的「常见问题」「联系我」两段，同时也是 faq.html / contact.html 两个独立页的正文：
 // 顶部导航点过去是单独一页，首页往下读还是能看到——同一份，不写两遍
@@ -93,25 +93,69 @@ const FAQ: [string, string, string, string][] = [
     "Use the Apple account that made the purchase and tap Restore Purchases on the Coast Pro page. Update your payment method in App Store if renewal fails. Continued Pro access depends on the valid subscription or grace-period state returned by Apple and is not guaranteed indefinitely. If restoration fails, contact support with your purchase status and a description of the problem."
   ]
 ]
-export function Faq() {
+export function Faq({ compact = false }: { compact?: boolean }) {
   const { t, lang } = useLang()
+  const [showAll, setShowAll] = React.useState(!compact)
+  const items = showAll ? FAQ : FAQ.slice(0, 6)
+  const hiddenCount = FAQ.length - items.length
+
   return (
     <Section id="faq">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
-        <div>
+      <div className="mx-auto grid w-full max-w-[1160px] gap-10 md:grid-cols-[minmax(0,4.6fr)_minmax(0,7.4fr)] md:gap-16">
+        <div className="md:sticky md:top-28 md:self-start">
           <Tag>FAQ</Tag>
-          <H2>{t("常见问题", "Questions")}</H2>
-          <a href={`guide.html?lang=${lang}#pro`} className="mt-5 block text-sm font-medium text-primary hover:underline">{t("完整免费 / Pro 对比 →", "Full Free / Pro comparison →")}</a>
-          <a href={`mailto:${MAIL}`} className="tag mt-5 inline-block text-primary hover:underline">{t("没找到答案？写信给我们 →", "Not answered? Email us →")}</a>
+          <H2>{t("常见问题", "Frequently asked questions")}</H2>
+          <Lead>
+            {t(
+              "关于版本更新、免费与 Pro 边界、数据同步和导入方式，你想了解的都在这里。",
+              "Answers on recent updates, Free vs Pro, iCloud sync, privacy and importing your old ledger."
+            )}
+          </Lead>
+          <div className="mt-7 flex flex-col items-start gap-3">
+            <a href={`${BASE}guide.html?lang=${lang}#pro`} className="story-link">
+              {t("查看完整免费 / Pro 对比", "Full Free vs Pro comparison")}
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href={`mailto:${MAIL}`} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t("没找到答案？直接写信给我 →", "Still have questions? Email me →")}
+            </a>
+          </div>
         </div>
-        <Accordion>
-          {FAQ.map((q, i) => (
-            <AccordionItem key={i} value={String(i)} className="border-rule">
-              <AccordionTrigger className="py-4 text-[15px] font-medium">{lang === "zh" ? q[0] : q[2]}</AccordionTrigger>
-              <AccordionContent className="max-w-[600px] text-[14.5px] leading-relaxed text-muted-foreground">{lang === "zh" ? q[1] : q[3]}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+
+        <div>
+          <Accordion className="flex flex-col gap-3">
+            {items.map((q, i) => (
+              <AccordionItem
+                key={i}
+                value={String(i)}
+                className="rounded-2xl border border-border/80 bg-card px-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors data-open:border-primary/30"
+              >
+                <AccordionTrigger className="py-4.5 text-[15px] font-semibold tracking-[-0.01em] hover:no-underline">
+                  {lang === "zh" ? q[0] : q[2]}
+                </AccordionTrigger>
+                <AccordionContent className="max-w-[640px] pb-4 text-[14.5px] leading-[1.78] text-muted-foreground">
+                  {lang === "zh" ? q[1] : q[3]}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+
+          {compact && hiddenCount > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground shadow-xs transition-colors hover:border-primary/35 hover:text-primary"
+              >
+                {t(`展开其余 ${hiddenCount} 个问题`, `Show ${hiddenCount} more questions`)}
+                <ChevronDown className="size-4" aria-hidden="true" />
+              </button>
+              <a href={`${BASE}faq.html`} className="text-xs font-medium text-muted-foreground transition-colors hover:text-primary">
+                {t("在新页面查看全部 FAQ →", "Open full FAQ page →")}
+              </a>
+            </div>
+          )}
+        </div>
       </div>
     </Section>
   )
@@ -122,38 +166,74 @@ export function Contact() {
   const { t } = useLang()
   const [copied, setCopied] = React.useState(false)
   const copy = async () => {
-    try { await navigator.clipboard.writeText(XHS_ID); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* 剪贴板不可用时就让用户看着号手动输 */ }
+    try { await navigator.clipboard.writeText(XHS_ID); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* 剪贴板不可用时就让用户看着号手动输 */ }
   }
-  const card = "flex flex-col rounded-2xl border border-rule bg-card p-6 transition-colors hover:border-primary/40"
+  const card = "group flex flex-row items-center gap-4 rounded-[20px] border border-border/80 bg-card p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_16px_40px_-20px_rgba(15,23,42,0.2)] sm:flex-col sm:items-stretch sm:gap-0 sm:rounded-[22px] sm:p-6"
   return (
     <Section id="contact">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
+      <div className="mx-auto grid w-full max-w-[1160px] gap-8 md:grid-cols-[minmax(0,4.6fr)_minmax(0,7.4fr)] md:gap-16">
         <div>
-          <Tag>Contact</Tag>
-          <H2>{t("联系我", "Get in touch")}</H2>
-          <Lead>{t("Coast 是我一个人做的。用着哪里不顺手、想要什么功能，或者只是想聊聊记账和 FIRE，都欢迎来找我。", "Coast is built by one person. If something feels off, there's a feature you want, or you just want to talk budgeting and FIRE, I'd love to hear from you.")}</Lead>
+          <Tag>{t("联系作者", "Contact")}</Tag>
+          <H2>{t("随时来找我聊聊。", "Get in touch.")}</H2>
+          <Lead>
+            {t(
+              "Coast 是我一个人独立设计与开发的。用着哪里不顺手、想要什么功能，或者只是想聊聊记账和 FIRE，都欢迎直接联系我。",
+              "Coast is designed and built independently by one person. If something feels off, you want a feature, or you just want to talk budgeting and FIRE, I'd love to hear from you."
+            )}
+          </Lead>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
           <a href={X_URL} rel="noopener" target="_blank" className={card}>
-            <div className="grid size-10 place-items-center rounded-xl bg-foreground text-lg font-semibold text-background">𝕏</div>
-            <div className="mt-5 text-sm text-muted-foreground">X</div>
-            <div className="mt-1 font-medium">@{X_HANDLE}</div>
-            <div className="mt-auto flex items-center gap-1 pt-5 text-sm text-primary">{t("去关注", "Follow")}<ArrowUpRight className="size-4" /></div>
+            <div className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.06] text-[17px] font-semibold text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+              𝕏
+            </div>
+            <div className="min-w-0 flex-1 sm:mt-5">
+              <div className="text-xs font-medium text-muted-foreground">X (Twitter)</div>
+              <div className="mt-0.5 truncate text-[15px] font-semibold tracking-tight sm:mt-1">@{X_HANDLE}</div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary sm:mt-auto sm:pt-6">
+              {t("去关注", "Follow")}
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
           </a>
-          <button type="button" onClick={copy} className={`${card} text-left`}>
-            <div className="grid size-10 place-items-center rounded-xl bg-[#FF2442] text-[11px] font-bold text-white">{t("小红书", "RED")}</div>
-            <div className="mt-5 text-sm text-muted-foreground">{t("小红书", "Xiaohongshu")}</div>
-            <div className="mt-1 font-medium">@{XHS_NAME}</div>
-            <div className="num mt-1 text-xs text-muted-foreground">{t("小红书号", "ID")} {XHS_ID}</div>
-            <div className="mt-auto flex items-center gap-1 pt-5 text-sm text-primary">
-              {copied ? <><Check className="size-4" />{t("已复制", "Copied")}</> : <><Copy className="size-4" />{t("复制小红书号", "Copy ID")}</>}
+
+          <button type="button" onClick={copy} className={`${card} cursor-pointer text-left`}>
+            <div className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-[#ff2442]/10 text-[11px] font-bold tracking-tight text-[#e11d48] transition-colors group-hover:bg-[#ff2442] group-hover:text-white">
+              {t("小红书", "RED")}
+            </div>
+            <div className="min-w-0 flex-1 sm:mt-5">
+              <div className="text-xs font-medium text-muted-foreground">{t("小红书", "Xiaohongshu")}</div>
+              <div className="mt-0.5 truncate text-[15px] font-semibold tracking-tight sm:mt-1">@{XHS_NAME}</div>
+              <div className="num mt-0.5 text-[11.5px] text-muted-foreground sm:mt-1">{t("小红书号", "ID")} {XHS_ID}</div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary sm:mt-auto sm:pt-6">
+              {copied ? (
+                <>
+                  <Check className="size-4 text-success" />
+                  <span className="text-success">{t("已复制", "Copied")}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="size-3.5" />
+                  {t("复制", "Copy")}
+                  <span className="hidden sm:inline">{t("小红书号", " ID")}</span>
+                </>
+              )}
             </div>
           </button>
+
           <a href={`mailto:${MAIL}`} className={card}>
-            <div className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground"><Mail className="size-5" /></div>
-            <div className="mt-5 text-sm text-muted-foreground">Email</div>
-            <div className="mt-1 break-all font-medium">{MAIL}</div>
-            <div className="mt-auto flex items-center gap-1 pt-5 text-sm text-primary">{t("写信", "Write")}<ArrowUpRight className="size-4" /></div>
+            <div className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+              <Mail className="size-5" />
+            </div>
+            <div className="min-w-0 flex-1 sm:mt-5">
+              <div className="text-xs font-medium text-muted-foreground">Email</div>
+              <div className="mt-0.5 truncate text-[15px] font-semibold tracking-tight sm:mt-1 sm:break-all sm:whitespace-normal">{MAIL}</div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary sm:mt-auto sm:pt-6">
+              {t("写信", "Email")}
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
           </a>
         </div>
       </div>
