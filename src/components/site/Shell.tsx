@@ -7,6 +7,15 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenu
 import { getTheme, setTheme, type Theme } from "@/lib/theme"
 import { APP_STORE, BASE, MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, asset, useLang, type Lang } from "@/lib/i18n"
 
+function CoastIcon({ className }: { className: string }) {
+  return (
+    <span className={`shrink-0 overflow-hidden rounded-md ${className}`}>
+      <img src={asset("icon.png?v=1.1.8")} alt="" className="size-full dark:hidden" />
+      <img src={asset("icon-dark.png?v=1.1.8")} alt="" className="hidden size-full dark:block" />
+    </span>
+  )
+}
+
 const NAV = [
   // 功能、试算、定价原来各占一格，合成一个入口：首页本来就是一路往下读的产品介绍
   { href: `${BASE}#features`, zh: "产品介绍", en: "Product", home: true },
@@ -110,7 +119,7 @@ export function Header() {
     <header className="pointer-events-none fixed inset-x-0 top-3 z-20 px-3 md:px-6">
       <div className={`glass pointer-events-auto mx-auto flex h-14 w-full max-w-[1200px] items-center gap-2 rounded-full pl-4 pr-2.5 sm:gap-4 md:pl-7 ${scrolled ? "is-scrolled" : ""}`}>
         <a href={BASE} className="mr-auto flex items-center gap-2.5 font-heading text-xl font-semibold">
-          <img src={asset("icon.png")} alt="" className="size-7 rounded-md" />Coast
+          <CoastIcon className="size-7" />Coast
         </a>
         <nav className="hidden items-center gap-6 text-sm text-muted-foreground xl:flex">
           {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-foreground">{t(n.zh, n.en)}</a>)}
@@ -144,7 +153,7 @@ export function Footer() {
   return (
     <footer className="site-footer rule">
       <div className="footer-identity">
-      <a href={BASE} className="flex items-center gap-2 font-heading text-base text-foreground"><img src={asset("icon.png")} alt="" className="size-6 rounded-md" />Coast</a>
+      <a href={BASE} className="flex items-center gap-2 font-heading text-base text-foreground"><CoastIcon className="size-6" />Coast</a>
       <span>© 2026 Leon · <a href={`mailto:${MAIL}`} className="hover:text-foreground">{MAIL}</a> · <a href={X_URL} rel="noopener" className="hover:text-foreground">X @{X_HANDLE}</a> · <span title={t(`小红书号 ${XHS_ID}`, `Xiaohongshu ID ${XHS_ID}`)}>{t("小红书", "Xiaohongshu")} @{XHS_NAME}</span></span>
       </div>
       <nav className="footer-links" aria-label={t("页脚导航", "Footer navigation")}>

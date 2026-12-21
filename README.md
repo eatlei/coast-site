@@ -38,6 +38,6 @@ npm run build    # 产物在 dist/
 
 `public/assets/screen-<name>.{zh,en}.webp` 为浅色 App 截图，`screen-<name>.{zh,en}.dark.webp` 为对应的深色截图。两种语言、两种外观共 48 张，ledger / assets / data / fire / fire-pro / capture / invest 来自 Coast 1.1.3 的模拟器演示账本（`--seed-showcase`），其余来自 1.1.1（1364）；网页外观切换时使用对应原图。
 
-`iphone-mockup.png` 来自 Apple Design Resources，保留官方边框与灵动岛；来源见 `public/assets/iphone-mockup-source.txt`。`difference-*-line.png` 为小火人主题插画，深色页面使用专用的 SVG 颜色与线条处理。`icon.png` 取自 App Store 应用图标。
+`iphone-mockup.png` 来自 Apple Design Resources，保留官方边框与灵动岛；来源见 `public/assets/iphone-mockup-source.txt`。`difference-*-line.png` 为小火人主题插画，深色页面使用专用的 SVG 颜色与线条处理。网站图标和分享预览沿用 Coast 1.1.8（1671）的蓝色火焰。原图为 480 Design 的 [Solar Bold Fire](https://icon-sets.iconify.design/solar/fire-bold/)，依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 调整配色与留白。
 
 手册与首页详情弹窗共用 `Guide.tsx` 的内容；新增用法后应同步核对首页小册入口、`content/product.ts` 的免费 / Pro 范围和 FAQ。发版后同步更新日志、手册、FAQ 与隐私政策（新增联网请求、权限、通知都要写进隐私政策）。
