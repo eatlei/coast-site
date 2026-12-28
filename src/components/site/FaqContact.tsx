@@ -64,9 +64,9 @@ const FAQ: [string, string, string, string][] = [
   ],
   [
     "我的数据存在哪里？需要联网吗？",
-    "账本保存在设备和你选择开启的 iCloud 私有数据库里，开发者不接收你的账单。公开汇率、投资行情（每天自动一次，只发代码）、搜索账户 App 图标和购买验证等功能会联网；购买服务涉及匿名购买信息，详情见隐私政策。截图和通知的识别内容不上传。",
+    "账本保存在设备和你选择开启的 iCloud 私有数据库里，开发者不接收你的账单。公开汇率、投资行情（每天自动一次，只发代码）、搜索账户 App 图标和购买验证等功能会联网；购买服务涉及匿名购买信息，详情见隐私政策。截图和通知在手机上识别。1.2.0 起可选的 Coast AI 要你同意才启用，启用后会把问题、相关账目和没认准的截图文字发给 DeepSeek 处理，截图原图不上传。",
     "Where is my data stored, and does Coast use the network?",
-    "Your ledger is stored on your device and, when enabled, in your private iCloud database; the developer does not receive your entries. Public rates, investment prices (once a day automatically, symbols only), account app-icon searches and purchase validation use the network. Purchase services involve anonymous purchase information, described in the Privacy Policy. Screenshot and notification recognition content is not uploaded."
+    "Your ledger is stored on your device and, when enabled, in your private iCloud database; the developer does not receive your entries. Public rates, investment prices (once a day automatically, symbols only), account app-icon searches and purchase validation use the network. Purchase services involve anonymous purchase information, described in the Privacy Policy. Screenshots and notifications are read on your device. Coast AI, optional from version 1.2.0, stays off until you agree; once on, it sends your questions, the related ledger data and unclear screenshot text to DeepSeek, never the screenshots themselves."
   ],
   [
     "如何在多台设备间同步？",

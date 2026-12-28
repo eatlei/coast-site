@@ -760,8 +760,8 @@ function PrivacySection() {
           <h2>{t("账本在你的设备和私人 iCloud 中。", "Your ledger stays on device and in private iCloud.")}</h2>
           <p>
             {t(
-              "账单不发送给开发者，没有账号系统，也不含广告或追踪 SDK。仅公开汇率、投资行情（只发代码）、图标搜索，以及购买验证与匿名购买统计会联网。",
-              "No accounts, no developer servers, no ads or tracking SDKs. Only exchange rates, ticker-only prices, icon search, purchase validation and anonymous purchase statistics use the network."
+              "账本不存在我们的服务器上，没有账号系统，也不含广告或追踪 SDK。公开汇率、投资行情（只发代码）、图标搜索，以及购买验证与购买统计会联网；1.2.0 起可选的 Coast AI 要你同意才启用，会把相关账目发给 DeepSeek 处理，我们不保存。",
+              "Your ledger is never stored on our servers. No accounts, no ads or tracking SDKs. Exchange rates, ticker-only prices, icon search, purchase validation and purchase statistics use the network. Coast AI, optional from version 1.2.0, stays off until you agree; it sends related ledger data to DeepSeek and we keep none of it."
             )}
           </p>
         </div>
