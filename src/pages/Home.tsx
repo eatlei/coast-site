@@ -60,7 +60,7 @@ function Hero() {
         <div className="hero-copy">
           <a href={`${BASE}changelog.html`} className="hero-release-pill">
             <span className="hero-release-dot" aria-hidden="true" />
-            <span>{t("v1.1.8 · 新版小火焰图标与多设备同步升级", "v1.1.8 · Fresh new flame icon & smoother iCloud sync")}</span>
+            <span>{t("v1.1.9 · 小组件重新设计，数字字体随你选", "v1.1.9 · Redesigned widgets & new number fonts")}</span>
             <ChevronRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
           </a>
 
@@ -260,7 +260,7 @@ const SECONDARY_FEATURES = [
     page: 7,
     img: "appearance",
     title: ["小组件与顺手定制", "Widgets & personalization"],
-    desc: ["桌面与锁屏小组件、自定义字号与主导航顺序、789 / 123 键盘与专属主题图标。", "Home & Lock Screen widgets, custom text size, tab ordering, 789 / 123 keypads, themes and app icons."],
+    desc: ["桌面与锁屏小组件、五款数字字体、自定义字号与主导航顺序、789 / 123 键盘与专属主题图标。", "Home & Lock Screen widgets, five number fonts, custom text size, tab ordering, 789 / 123 keypads, themes and app icons."],
   },
 ] as const
 

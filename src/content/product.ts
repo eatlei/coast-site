@@ -1,4 +1,4 @@
-/** Website copy verified against Coast 1.1.4: PlanComparison and ProFeature. */
+/** Website copy verified against Coast 1.1.9: PlanComparison and ProFeature. */
 export type Copy = [string, string]
 export type Comparison = { label: Copy; free: Copy | null; pro: Copy }
 const yes: Copy = ["有", "Included"]
@@ -11,7 +11,7 @@ export const COMPARISON: Comparison[] = [
   { label: ["多币种、每日汇率与跨币种实际到账", "Currencies, daily rates and actual cross-currency receipts"], free: yes, pro: yes },
   { label: ["资产晴雨表、账户分组、信用卡额度与还款日", "Asset weather, account groups, credit limits and repayment dates"], free: yes, pro: yes },
   { label: ["账户账单 / 概览 / 备注、余额走势与校准", "Account entries / overview / notes, balance history and reconciliation"], free: yes, pro: yes },
-  { label: ["桌面与锁屏小组件、App 内字号与导航排序", "Home / Lock Screen widgets, in-app text size and navigation order"], free: yes, pro: yes },
+  { label: ["桌面与锁屏小组件、数字字体、App 内字号与导航排序", "Home / Lock Screen widgets, number fonts, in-app text size and navigation order"], free: yes, pro: yes },
   { label: ["FI 进度、储蓄率与被动收入覆盖率", "FI progress, savings rate and passive income coverage"], free: yes, pro: yes },
   { label: ["自由倒计时", "Freedom countdown"], free: ["中性档数字", "Neutral estimate"], pro: ["含三档区间", "Three-scenario range"] },
   { label: ["收支试算滑杆、场景保存与并排比较", "What-If sliders, saved scenarios and side-by-side comparisons"], free: null, pro: yes },
@@ -27,6 +27,7 @@ export const COMPARISON: Comparison[] = [
   { label: ["消费模拟：完整分析、冷静期、忍住了 / 入手了清单", "Spending simulation: full analysis, cooling-off period, Skipped / Bought lists"], free: null, pro: yes },
   { label: ["记账时显示工时", "Hours while adding an entry"], free: null, pro: yes },
   { label: ["配色主题与 App 图标", "Themes and app icons"], free: ["默认选项", "Defaults"], pro: ["全部可选", "All options"] },
+  { label: ["成就勋章", "Medals"], free: null, pro: yes },
   { label: ["收支配色、分类图标导入与 App 图标搜索", "Income / expense colors, imported category icons and app-icon search"], free: yes, pro: yes },
 ]
 export const FREE_FEATURES: Copy[] = [
@@ -36,7 +37,7 @@ export const FREE_FEATURES: Copy[] = [
   ["FI 进度、中性倒计时、总预算与月报摘要", "FI progress, neutral countdown, total budget and review summary"],
   ["多币种、汇率、快捷记账与组合付款", "Currencies, rates, Quick Capture and combined payments"],
   ["时薪看板、消费模拟的自由日与工时", "Hourly-rate dashboard, basic spending-date and work-hour simulation"],
-  ["App 内字号、主导航排序与图标搜索", "In-app text size, navigation order and app-icon search"],
+  ["数字字体、App 内字号、主导航排序与图标搜索", "Number fonts, in-app text size, navigation order and app-icon search"],
 ]
 export const PRO_FEATURES: Copy[] = [
   ["自定义每月记账起始日", "Custom monthly accounting start day"],
@@ -47,7 +48,7 @@ export const PRO_FEATURES: Copy[] = [
   ["Coast / Barista FIRE、高级 FI 参数", "Coast / Barista FIRE and advanced FI parameters"],
   ["完整月报、复购洞察、分类预算与配速推演", "Full reviews, repeat-buy insights, category budgets and pace projection"],
   ["消费模拟完整分析与冷静期清单", "Full spending analysis and cooling-off lists"],
-  ["记账时看工时、主题与 App 图标", "Hours while adding, themes and app icons"],
+  ["记账时看工时、主题与 App 图标、成就勋章", "Hours while adding, themes, app icons and medals"],
 ]
 export const V11_HIGHLIGHTS: { title: Copy; body: Copy; href: string; pro?: boolean }[] = [
   { title: ["个人资产晴雨表", "Personal asset weather"], body: ["应急金、负债率、月供比、储蓄率、投资占比各自显示数值和天气，点开看计算依据；天气样式可换。", "Runway, debt ratio, debt payments, savings rate and invested share each show a value and weather state. Open a metric for its calculation; choose your weather style."], href: "asset-weather" },

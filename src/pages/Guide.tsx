@@ -300,8 +300,8 @@ const GROUPS: Group[] = [
         {
           "steps": [
             [
-              "新建或编辑贷款、分期、周期账单时，选择自动入账或手动确认，并核对账户与日期。",
-              "When creating or editing a loan, installment or recurring plan, choose automatic booking or manual confirmation, and check its account and date."
+              "新建或编辑贷款、分期、周期账单时，选择自动入账或手动确认，设定几点入账，并核对账户与日期。周期账单可以每天、每周、每月、每年一笔，也可以自定义。用 iCloud 同步的话，请先把所有设备更新到 1.1.9，再用「每天」和入账时间。",
+              "When creating or editing a loan, installment or recurring plan, choose automatic booking or manual confirmation, set a posting time, and check its account and date. Recurring plans can repeat daily, weekly, monthly, yearly or on a custom schedule. If you use iCloud sync, update every device to 1.1.9 before using daily plans or posting times."
             ],
             [
               "打开首页待办卡：手动确认的到期期数先检查再入账；自动入账异常先处理原因，新的自动入账记录可查看对应账单。",
@@ -419,6 +419,14 @@ const GROUPS: Group[] = [
             [
               "输入金额时临时切到后台再回来，未完成的金额和首次覆盖状态会保留。只有完成才写回，取消不覆盖原值。",
               "When returning from the background, the unfinished amount and initial replacement state are preserved. Completing commits the change; canceling keeps the original value."
+            ],
+            [
+              "记账时按住账户按钮上下滑，松手就换好账户；列出哪些账户在「设置 → 记账面板 → 快速切换账户」里选。",
+              "While adding an entry, hold the account button, slide to an account and let go to switch. Choose which ones appear in Settings → Entry Panel → Quick Account Switch."
+            ],
+            [
+              "长按一笔账单：「再记一笔（现在）」用现在的时间直接存一笔一样的；「复制并编辑」先打开记账面板，改完再存成新的一笔。",
+              "Touch and hold an entry: Add Another (Now) saves an identical entry at the current time; Duplicate & Edit opens the entry panel so you can change it before saving a new one."
             ]
           ]
         },
@@ -778,8 +786,8 @@ const GROUPS: Group[] = [
         {
           "list": [
             [
-              "桌面可添加今日支出、预算、净资产、FIRE 倒计时、财务总览，以及 v1.1 的资产晴雨表。晴雨表提供中、大尺寸，大尺寸补充各指标的计算数据。",
-              "Home Screen choices include spending, budget, net worth, FIRE countdown, overview and v1.1 asset weather. Asset weather has medium / large sizes, with calculation data in the large layout."
+              "桌面可添加今日支出、本月预算、净资产、自由倒计时、花费日历、本月花在哪、财务总览和资产晴雨表。花费日历用颜色深浅标出每天花了多少，本月花在哪列出支出最多的几类。晴雨表提供中、大尺寸，大尺寸补充各指标的计算数据。",
+              "Home Screen choices include today’s spending, monthly budget, net worth, Freedom Countdown, a spending calendar, top categories this month, overview and asset weather. The calendar shades each day by how much you spent; top categories shows where most of the month went. Asset weather has medium / large sizes, with calculation data in the large layout."
             ],
             [
               "锁屏可放应急金和记一笔入口。应急金显示真实月数；记一笔只打开记账面板，等确认后才保存。",
@@ -1211,8 +1219,9 @@ const GROUPS: Group[] = [
         lead: ["多年的旧账不用丢。三步搬过来，之后就在 Coast 里接着记。", "Keep your years of history. Three steps and you're recording in Coast."],
         blocks: [
           { fig: F.ImportFlow },
-          { p: ["大多数记账 App、银行和支付平台导出的 CSV / Excel 都能直接导入，中英文表头和编码自动识别。只要有「日期」和「金额」两列就行，有类型、分类、账户、备注会认得更准。", "CSV and Excel exports from most budgeting apps, banks and payment platforms import directly, with Chinese or English headers detected automatically. Date and Amount are all you need; Type, Category, Account and Note make it more accurate."] },
+          { p: ["大多数记账 App 和支付平台导出的 CSV / Excel 都能直接导入，中英文表头和编码自动识别，一个 Excel 里分多张工作表也会一起读完。只要有「日期」和「金额」两列就行，有类型、分类、账户、备注会认得更准。", "CSV and Excel exports from most budgeting apps and payment platforms import directly, with Chinese or English headers detected automatically. If an Excel file has several sheets, they’re all read. Date and Amount are all you need; Type, Category, Account and Note make it more accurate."] },
           { p: ["主流支付平台里导出的官方账单文件可以直接选，不用先整理：收支方向、支付方式、交易状态都认得，已关闭、已全额退款的订单不会被记成支出。", "The official statement files exported from major payment platforms can be chosen as they are: direction, payment method and order status are understood, and closed or fully refunded orders are not recorded as spending."] },
+          { p: ["部分银行的交易明细也能选，CSV、Excel 和文字版 PDF 都行；扫描件和带密码的 PDF 读不了。各家银行格式不同，导入前请在预览里核对收支方向和金额。导入其他记账 App 的账单时，能对上的退款和报销会关联到原来那一笔。", "Transaction lists from some banks work too, as CSV, Excel or a text-based PDF; scanned and password-protected PDFs don’t. Formats vary, so check directions and amounts in the preview. When you import from another budgeting app, refunds and reimbursements that match are linked to the original entry."] },
           { p: ["写入之前有一页对账：导入后的净资产和每个账户的余额摆在那里，跟原来那个 App 首页的数比一下。对不上的账户可以逐个「以原 App 为准」；确实不想对，也要点一次「跳过对账」。导错了，设置里可以整批撤销。", "Before anything is saved there's a reconcile page: the net worth and per-account balances you would end up with, to compare with your old app. Accounts that differ can be set to Use original value one by one; if you'd rather not, you tap Skip reconciling explicitly. And if an import went wrong, Settings can undo the whole batch."] },
           { p: ["格式对不上也不要紧。导入页里有一张「导入模板」，列出 Coast 一定认得的十列（日期、类型、金额、一级分类、二级分类、账户、转入账户、币种、备注、标签），可以存成文件自己照着填。", "If the format doesn't match, the import page has an Import Template listing the ten columns Coast always recognizes (date, type, amount, category, subcategory, account, transfer-in account, currency, note, tags). Save it as a file and fill it in."] },
           { list: [
@@ -1365,7 +1374,8 @@ const GROUPS: Group[] = [
             [["本月储蓄率", "Savings Rate"], ["近 12 月平均储蓄率与本月值", "Trailing 12-month average and current-month value"], "c-savings-rate"],
             [["被动收入覆盖率", "Passive Income Coverage"], ["不上班，钱还在不在进来", "Is money coming in without work?"], "c-passive"],
           ] },
-          { tip: ["卡片的顺序和显示与否可以在「设置 → FIRE 页模块」里调；点开卡片可看完整指标、计算依据与图解。", "Reorder or hide cards in Settings → FIRE Tab Modules; open a card for full metrics, calculations and diagrams."] },
+          { p: ["页面顶部是一轮日出：离目标越近，太阳越大，天也越亮；拖动试算时会跟着变。它只是把倒计时画出来，不参与任何计算。", "At the top of the page is a sunrise: the closer you are to your goal, the bigger the sun and the brighter the sky, and it changes as you drag the What-If sliders. It only illustrates the countdown and isn’t used in any calculation."] },
+          { tip: ["卡片的顺序和显示与否可以在「设置 → 模块与排序」里调；点开卡片可看完整指标、计算依据与图解。", "Reorder or hide cards in Settings → Modules & Order; open a card for full metrics, calculations and diagrams."] },
         ],
       },
       {
@@ -1403,7 +1413,7 @@ const GROUPS: Group[] = [
         blocks: [
           { fig: F.PrivacyDiagram },
           { list: [
-            ["开启 iCloud 同步后，iPhone、iPad、Mac 之间自动同步，数据会自动同步，无需靠重启触发；具体到达时间受网络、iCloud 和系统调度影响（设置 → iCloud 同步详情里能看到「实时推送」是否已开启）。iPad 和 Mac 上是铺满全屏的大屏布局，见「在 iPad 上用」。", "With iCloud sync on, iPhone, iPad and Mac stay in step — entries sync without relaunching; timing depends on the network, iCloud and system scheduling (Settings → iCloud Sync Details shows whether Live Push is on). iPad and Mac use a full-screen layout — see Using Coast on iPad."],
+            ["开启 iCloud 同步后，iPhone、iPad、Mac 之间自动同步，数据会自动同步，无需靠重启触发；具体到达时间受网络、iCloud 和系统调度影响（设置 → 数据与备份 → iCloud 同步详情里能看到「实时推送」是否已开启）。iPad 和 Mac 上是铺满全屏的大屏布局，见「在 iPad 上用」。", "With iCloud sync on, iPhone, iPad and Mac stay in step — entries sync without relaunching; timing depends on the network, iCloud and system scheduling (Settings → Data & Backup → iCloud Sync Details shows whether Live Push is on). iPad and Mac use a full-screen layout — see Using Coast on iPad."],
             ["在别人面前打开 App？点眼睛图标隐藏金额；或者在设置里打开「后台模糊」，切到多任务界面时整屏糊掉。", "Around other people? Tap the eye to hide amounts, or turn on Blur in background so the app switcher shows nothing."],
           ] },
 {"p": ["每日快照保留最近 10 份，未变化的内容复用已有快照；恢复前选择对应文件，读写或删除失败会提示。账单笔记文字包含在 JSON 中，照片通过账单的 iCloud 资产同步，不包含在 JSON 快照中。", "Keep the latest 10 daily snapshots, reusing an existing snapshot when content is unchanged. Choose the desired file to restore; read, write and delete failures give feedback. Bill-note text is in JSON, while photos sync as bill iCloud assets and are not in JSON snapshots."]},
@@ -1447,8 +1457,9 @@ const GROUPS: Group[] = [
           { list: [
             ["v1.1 可在 App 内调字号，并在主导航设置里调整账单、资产、数据、FIRE 的顺序。账户图标可搜索 App 图标，这些功能免费。", "v1.1 adds in-app text sizing, ordering of Entries / Assets / Data / FIRE in navigation settings, and app-icon search for account icons. These are free."],
             ["FIRE 进度和空状态新增小火人反馈；首次引导展示记账、资产与 FIRE 的关系。老用户升级可看到更新介绍，在设置里也能重看。", "New Flame feedback appears with FIRE progress and empty states. Onboarding connects entries, assets and FIRE; returning users can revisit the update introduction in Settings."],
-            ["设置分成记账、分类与币种、预算与目标、外观、通用、支持六组，顶部有搜索框：搜「汇率」「默认账户」「图标」都能直达那一页。", "Settings is grouped into six sections with a search field on top — search \"exchange rate\", \"default account\" or \"icons\" to jump straight there."],
-            ["设置 → 外观 → 图标：分类图标的底座可以换成圆形、圆角方形、叶片、水滴或花朵；「我的图标」上传自己的图片，相册里一次最多选 30 张；有整套图标就用「从文件夹导入」，文件名直接当图标名，一次最多 200 张。", "Settings → Appearance → Icons: give category icons a circle, rounded square, leaf, drop or flower backing; upload your own images under My Icons, up to 30 at a time from Photos — or use Import from Folder for a whole icon set, named after each file, up to 200 at a time."],
+            ["设置按记账、分类与币种、预算与目标、外观、通用、帮助与反馈、关于分组，还能直接搜索：搜「汇率」「默认账户」「图标」都能直达那一页。", "Settings is grouped into Entries, Categories & Currencies, Budget & Goals, Appearance, General, Help & Feedback and About Coast, and you can search it — try \"exchange rate\", \"default account\" or \"icons\" to jump straight there."],
+            ["设置 → 数字与字号：数字有圆润、标准、衬线、等宽、窄体五款字体，金额、统计数字、记账键盘和小组件一起换；App 内的字号也在这里调。", "Settings → Numbers & Text Size: choose from five number fonts — Rounded, Standard, Serif, Monospaced and Condensed — for amounts, statistics, the keypad and widgets. In-app text size is here too."],
+            ["设置 → 图标：分类图标的底座可以换成圆形、圆角方形、叶片、水滴或花朵；「我的图标」上传自己的图片，相册里一次最多选 30 张；有整套图标就用「从文件夹导入」，文件名直接当图标名，一次最多 200 张。", "Settings → Icons: give category icons a circle, rounded square, leaf, drop or flower backing; upload your own images under My Icons, up to 30 at a time from Photos — or use Import from Folder for a whole icon set, named after each file, up to 200 at a time."],
             ["设置 → 账单列表显示：分割线、图标大小、图标底色和形状都能调，也可以直接套 5 套预设（简洁、清单、圆形徽章、彩色方块、紧凑）；每行显示时间、账户、分类还是备注也能自己开关。预览钉在页面顶上，改一下马上看到；首页、日历、搜索、账户详情等所有列出账单的地方一起变。", "Settings → Entry List Display: adjust dividers, icon size, icon background and shape, or apply one of 5 presets (Clean, List, Badges, Color Tiles, Compact). You can also choose whether each row shows the time, account, category or note. A pinned preview at the top shows every change right away, and every list of entries — Home, calendar, search, account details — follows the same style."],
             ["App 图标可以换：珊瑚、丁香、极光、线稿；11 月 4 日前买过会员或用兑换码领过会员的老用户，另有专属的「元老」图标。", "Change the app icon: Coral, Lilac, Aurora or Outline. If you bought Pro or redeemed a code before November 4, there's also the exclusive OG icon."],
             ["记账偏好里可以分别设支出、收入的默认账户；切到「收入」时，记账面板会换成收入的那个。", "In Entry Preferences, set separate default accounts for spending and income; switching to Income in the entry panel uses the income one."],

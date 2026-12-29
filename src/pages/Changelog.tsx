@@ -13,8 +13,39 @@ type Version = { includes?: string; screen?: string; v: string; date: [string, s
 
 const VERSIONS: Version[] = [
   {
+    v: "1.1.9", includes: "1.1.8",
+    date: ["2026 年 12 月 29 日", "December 29, 2026"],
+    intro: ["这一版把 Coast 从里到外重新打磨了一遍：小组件重新设计，数字换得了字体，周期账单能选几点入账，FIRE 页多了一轮日出。1.1.8 没有单独上架，它的同步修复和新图标也在这次更新里，列在下面。", "We went over every part of Coast in this release: redesigned widgets, a choice of number fonts, posting times for recurring entries and a sunrise on the FIRE page. Version 1.1.8 wasn’t released on its own, so its sync fixes and new icons arrive with this update too. They’re listed below."],
+    sections: [
+      { title: ["记账", "Adding entries"], items: [
+        ["长按账单，复制并编辑", "同一家店又买了一次，只是金额不同？长按那笔账单选「复制并编辑」，金额、分类、账户和备注都已填好，改完存成新的一笔，原来那笔不变。", "Duplicate and edit an entry", "Same shop, different amount? Touch and hold the entry and choose Duplicate & Edit. The amount, category, account and memo are filled in. Save your changes as a new entry; the original stays as it was."],
+        ["按住滑动，换个账户", "记账时按住账户按钮上下滑，松手就换好。在「设置 → 记账面板 → 快速切换账户」里可以决定列出哪些账户。", "Hold and slide to switch accounts", "While adding an entry, hold the account button, slide to the one you want and let go. Choose which accounts appear in Settings → Entry Panel → Quick Account Switch."],
+        ["周期账单能选几点入账", "早晚各一趟地铁，可以建两个每天入账的计划，分别设在 8 点和 18 点。晚一点打开 App，也会按设定的时间补记。分期和贷款同样能选入账时间。", "Pick a posting time", "Commuting twice a day? Set up two daily schedules, one for 8:00 and one for 18:00. If you open the app later, entries are still added with the time you set. Installments and loans have a posting time too."],
+        ["用同步的话，先更新所有设备", "旧版不认识「每天」和入账时间，会按每月、上午 9 点处理。如果用 iCloud 同步，请先把所有设备上的 Coast 都更新到 1.1.9，再使用这两项。", "Update all devices first", "Older versions don’t recognize daily schedules or posting times and treat them as monthly at 9 a.m. If you use iCloud sync, update Coast to 1.1.9 on all your devices before using either one."],
+        ["AA 联系人更好找", "分账时，最近一起分过账的人会直接列出来，点一下就能加进来。", "Find split contacts faster", "When you split a bill, people you’ve split with recently are right there. Tap to add them."],
+      ] },
+      { title: ["小组件与外观", "Widgets and appearance"], items: [
+        ["小组件重新设计", "新增「花费日历」和「本月花在哪」：一个用颜色深浅标出每天花了多少，一个列出本月花得最多的几类。自由倒计时变成一艘驶向小岛的船，进度越高，离岸越近。", "Redesigned widgets", "There are two new ones: a spending calendar that shades each day by how much you spent, and a look at this month’s top categories. The Freedom Countdown is now a boat sailing toward an island, closer to shore as you make progress."],
+        ["数字有五款字体可选", "圆润、标准、衬线、等宽、窄体，在「设置 → 数字与字号」里更换。金额、统计数字、记账键盘和小组件会一起变。", "Five number fonts", "Choose Rounded, Standard, Serif, Monospaced or Condensed in Settings → Numbers & Text Size. Amounts, statistics, the keypad and widgets all change together."],
+        ["FIRE 页有了一轮日出", "离目标越近，太阳越大，天也越亮。拖动试算时，它会跟着变。", "A sunrise on the FIRE page", "The closer you are to your goal, the bigger the sun and the brighter the sky. It changes as you drag the What-If sliders."],
+        ["会员页与成就勋章（Pro）", "会员有了自己的页面。记账天数、连续记账、攒下钱的月份和 FI 进度，都会点亮对应的勋章，也会随着进展升级。", "Membership page and medals (Pro)", "Members get their own page. Days logged, streaks, months you saved money and FI progress each light up a medal, and medals level up as you go."],
+        ["设置重新分组", "常用选项更好找，还能直接搜索。想用别的语言，可以在「语言与隐私」里点「申请新语言」告诉我。", "Settings, reorganized", "Common options are easier to find, and you can search for them. Want Coast in another language? Tap Request a Language in Language & Privacy."],
+      ] },
+      { title: ["导入", "Importing"], items: [
+        ["退款、报销和借还款对得上了", "从其他记账 App 导入时，退款和报销会关联到原来的账单，借款和还款记到对应的账户。分成多张工作表的 Excel 也能一次读完。", "Refunds, reimbursements and loans", "When you import from another budgeting app, refunds and reimbursements are linked to the original entries, and loans go to the right account. Excel files with several sheets are read in full."],
+        ["支持部分银行流水", "可以选网银导出的交易明细，CSV、Excel 和文字版 PDF 都行。扫描件和带密码的 PDF 还读不了。各家银行的格式不同，导入前请在预览里核对。", "Some bank statements", "Choose a transaction list exported from online banking as CSV, Excel or a text-based PDF. Scanned and password-protected PDFs aren’t supported. Formats vary by bank, so check the preview before importing."],
+      ] },
+      { title: ["修复与适配", "Fixes and layout"], items: [
+        ["预算与投资总额", "修复了分类预算的结转金额丢失，以及投资总额偶尔少算的问题。", "Budgets and investment totals", "Fixed category budget rollovers that could disappear and investment totals that were sometimes too low."],
+        ["出国换时区，不再重复入账", "换了时区以后，同一期周期账单可能记两遍，这一版修好了。", "No duplicates after a time zone change", "Recurring entries could post twice after you changed time zones. That’s fixed."],
+        ["合并账户，保留校准记录", "两个账户都校准过余额时，合并会按各次校准的时间换算，避免合并后余额变化。不满足条件时会说明原因，不会硬合并。", "Merge accounts with balance history", "If both accounts have reconciled balances, merging now accounts for each one so the combined balance stays correct. When a merge isn’t safe, Coast tells you why instead of going ahead."],
+        ["适配 iPhone Duo", "展开和合上时重新安排了记账面板、顶部按钮和资产分栏，减少遮挡和留白不均。", "Layouts for iPhone Duo", "The entry panel, top buttons and Assets columns adjust when the phone is open or closed, with fewer overlaps and more even spacing."],
+      ] },
+    ],
+  },
+  {
     v: "1.1.8",
-    date: ["2026 年 12 月 21 日", "December 21, 2026"],
+    date: ["随 1.1.9 一起上架", "Released with 1.1.9"],
     intro: ["早上用 iPhone 记了地铁费，晚上在 iPad 上对账。这次更新让两台设备更好地接上彼此的记录，也给 Coast 的小火焰换了新造型。", "Log a subway ride on your iPhone in the morning and check your spending on your iPad at night. This update helps keep both devices in sync and gives the Coast flame a fresh look."],
     sections: [
       { title: ["iCloud 同步", "iCloud sync"], items: [

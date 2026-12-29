@@ -10,9 +10,9 @@ import { BASE, MAIL, X_HANDLE, X_URL, XHS_ID, XHS_NAME, useLang } from "@/lib/i1
 const FAQ: [string, string, string, string][] = [
   [
     "最近几版更新了什么？",
-    "1.1.4 把预算改成「先定总额，再分到各类」，设一次以后每期都有效；账单列表的分割线、图标大小和底色可以自己调，App 图标也有了名字。1.1.3 主打投资持仓：一个投资账户放多只股票或基金，逐笔记买卖、分红、送转，有代码的每天自动查一次现价，还能和券商对账（Pro）。1.1.2 给 FIRE 页加了互动介绍，截图记账和入账确认更快。逐条说明见更新日志。",
+    "1.1.9 重新设计了小组件，数字有五款字体可选；周期账单能选几点入账、也能每天一笔，长按账单可以「复制并编辑」，FIRE 页多了一轮日出。它也带来了多设备同步的修复和新图标。1.1.7 加了自定义周期、应用锁和按账户看日历；1.1.6 是限时的 2026「我的自由年报」。逐条说明见更新日志。",
     "What changed in recent versions?",
-    "1.1.4 turns budgets into a total that you split across categories, and a budget you set carries on to every period after it. You can style the entry list's dividers, icon size and background, and app icons now have names. 1.1.3 adds investment holdings: several stocks or funds per account, trade-by-trade buys, sells, dividends and share changes, a daily price refresh for holdings with a symbol, and reconciliation with your broker (Pro). 1.1.2 adds an interactive FIRE introduction and faster screenshot capture and entry confirmation. See the changelog for details."
+    "1.1.9 redesigns the widgets and adds five number fonts. Recurring entries can post at a time you choose or repeat daily, you can touch and hold an entry to duplicate and edit it, and the FIRE page has a sunrise. It also brings sync fixes and new icons. 1.1.7 adds custom schedules, App Lock and a calendar filtered by account; 1.1.6 is the limited-time My Year in FIRE 2026. See the changelog for details."
   ],
   [
     "免费版能用多久？哪些要 Pro？",
@@ -70,15 +70,15 @@ const FAQ: [string, string, string, string][] = [
   ],
   [
     "如何在多台设备间同步？",
-    "在 iPhone、iPad、Mac 登录同一个 Apple 账户并开启 Coast 的 iCloud 同步。同步受网络、系统后台调度和 iCloud 状态影响；可在设置 → iCloud 同步详情查看状态和实时推送，不承诺每次都在几秒内完成。",
+    "在 iPhone、iPad、Mac 登录同一个 Apple 账户并开启 Coast 的 iCloud 同步。同步受网络、系统后台调度和 iCloud 状态影响；可在设置 → 数据与备份 → iCloud 同步详情查看状态和实时推送，不承诺每次都在几秒内完成。",
     "How do I sync across devices?",
-    "Use the same Apple account on iPhone, iPad and Mac and enable iCloud sync in Coast. Timing depends on the network, background scheduling and iCloud state. Settings → iCloud Sync Details shows status and Live Push; a fixed delivery time is not guaranteed."
+    "Use the same Apple account on iPhone, iPad and Mac and enable iCloud sync in Coast. Timing depends on the network, background scheduling and iCloud state. Settings → Data & Backup → iCloud Sync Details shows status and Live Push; a fixed delivery time is not guaranteed."
   ],
   [
     "能导入以前的账单吗？",
-    "可以。支持 CSV / XLSX，自动识别 UTF-8 和 GB18030；支持的记账和支付平台导出格式可直接导入。其他格式可按导入页的模板与提示词转换；PDF 或截图不直接作为账单表格导入。导入前核对净资产和账户余额，导入批次可撤销。",
+    "可以。支持 CSV、Excel 和文字版 PDF，自动识别 UTF-8 和 GB18030；支持的记账 App、支付平台和部分银行的导出文件可直接导入。其他格式可按导入页的模板与提示词转换；扫描件、带密码的 PDF 和截图不能直接作为账单表格导入。导入前核对净资产和账户余额，导入批次可撤销。",
     "Can I import my old records?",
-    "Yes. CSV / XLSX supports automatic UTF-8 and GB18030 detection; supported budgeting and payment-platform exports import directly. Use the import template and prompt to convert other formats. PDFs and screenshots are not imported directly as entry tables. Reconcile net worth and account balances before import; an import batch can be undone."
+    "Yes. Coast reads CSV, Excel and text-based PDF files and detects UTF-8 and GB18030 automatically; supported exports from budgeting apps, payment platforms and some banks import directly. Use the import template and prompt to convert other formats. Scanned or password-protected PDFs and screenshots can’t be imported as entry tables. Reconcile net worth and account balances before import; an import batch can be undone."
   ],
   [
     "会员是订阅吗？",
