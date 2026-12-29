@@ -1,7 +1,7 @@
 # App screenshots
 
-Updated 2026-12-08 from Coast **1.1.4 (1607)**, App commit `795eaf48`
-(origin/main, built in a separate worktree). Captured on an iPhone 18 Pro Max /
+Updated 2026-12-29 from Coast **1.1.9 (1734)**, App commit `ac484f3f`
+(built in a separate worktree). Captured on an iPhone 18 Pro Max /
 iOS 27.0 simulator (1320 × 2868), scaled to 800 px wide webp.
 
 All images are real App screenshots of the built-in example ledger, Pro
@@ -12,7 +12,8 @@ seeding time. Light and dark are captured from the same ledger.
 Common launch arguments:
 
 ```
---seed-showcase --budget-allocated --pro -releaseNotesSeenVersion 1.1.3
+--seed-showcase --budget-allocated --pro -releaseNotesSeenVersion 1.1.9
+-homeFreedomYearDismissed "<true/>"
 -appLanguage zh-Hans -AppleLanguages "(zh-Hans)" -AppleLocale zh_CN   # or en / (en) / en_US
 ```
 
@@ -38,16 +39,20 @@ total budget into Fixed / Essential so the Budget screen shows the 1.1.4
 
 Gotchas:
 
+- The demo ledger is dated relative to today. Shot late in the month, spending
+  passes the ¥9,000 demo budget and the hero shows a red "over budget" card. On
+  2026-12-29 the worktree's `DemoSeeder.swift` was changed locally (not
+  committed): `budgetTotal` 12000, `budgetFlexible` 5200, fixed 3,800.
+- `-homeFreedomYearDismissed "<true/>"` hides the limited-time year-in-review
+  banner on the Entries tab.
+- The FIRE tab needs about 12 s after launch; earlier shots catch the spinner.
+- The device frame draws its own Dynamic Island, so a missing one is fine.
 - Shoot `invest` **last**, after both light and dark of everything else:
   `--seed-portfolio` writes trades and changes net worth, FI progress and the
   countdown on every other screen.
 - Boolean preferences must be passed as plist literals (`"<true/>"`); `YES` is
   read as a string. In zsh don't split the argument string with `${(z)…}`, it
   tokenizes `<` as a redirection — use `${(s: :)…}`.
-- The simulator sometimes shows an empty Dynamic Island pill for tens of
-  seconds. Check the status bar centre for pure black (0,0,0) where the
-  background beside it is not, and re-take. On pure-black dark backgrounds it is
-  invisible and can be ignored.
 - Dark mode: `xcrun simctl ui <udid> appearance dark`.
 
 Every asset has `.zh` / `.en` and `.dark` variants. Paths go through `screen()`
